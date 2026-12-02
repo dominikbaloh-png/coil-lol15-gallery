@@ -188,7 +188,7 @@
 
       <nav id="navlinks" aria-label="Main navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-forest-100">
         <a href="#problem" class="hover:text-white transition-colors">The Problem</a>
-        <a href="#species" class="hover:text-white transition-colors">Species</a>
+        <a href="#species" class="hover:text-white transition-colors">Species &amp; Field Photo</a>
         <a href="#game" class="hover:text-white transition-colors">Game</a>
         <a href="#journey" class="hover:text-white transition-colors">Our Journey</a>
         <a href="#team" class="hover:text-white transition-colors">Our Team</a>
@@ -202,7 +202,7 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav" class="hidden md:hidden border-t border-forest-800 bg-forest-950 px-4 py-3 space-y-2 text-sm font-medium text-forest-100">
       <a href="#problem" class="block py-1.5 hover:text-white">The Problem</a>
-      <a href="#species" class="block py-1.5 hover:text-white">Species</a>
+      <a href="#species" class="block py-1.5 hover:text-white">Species &amp; Field Photo</a>
       <a href="#game" class="block py-1.5 hover:text-white">Game</a>
       <a href="#journey" class="block py-1.5 hover:text-white">Our Journey</a>
       <a href="#team" class="block py-1.5 hover:text-white">Our Team</a>
@@ -222,8 +222,8 @@
             <span id="hero-sdg-label">Life on Land • Threat to Animals</span>
           </div>
           <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Preservation of Life and Land.<br />
-            <span class="text-forest-300">Extinction is apun us.</span>
+            Protect life on land.<br />
+            <span class="text-forest-300">Shape the final consequence.</span>
           </h1>
           <p id="hero-subtitle" class="text-base sm:text-lg text-forest-100/90 leading-relaxed max-w-2xl">
             How do pollution, hunting, habitat loss, and climate change threaten animals on land—and how can protected spaces, everyday prevention, and restoration change the outcome?
@@ -233,8 +233,8 @@
             <a href="#game" class="px-5 py-3 rounded-2xl bg-forest-500 hover:bg-forest-400 text-white font-semibold text-sm transition-colors">
               Play Ecosystem Guardian ↗
             </a>
-            <a href="#problem" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition-colors">
-              Read Board Q&amp;A →
+            <a href="#species" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition-colors">
+              Explore Lizard Field Photo →
             </a>
           </div>
         </div>
@@ -291,17 +291,116 @@
         <div id="qa-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
-      <!-- 02 / Threatened & Forest Species Spotlight -->
+      <!-- 02 / Interactive Field Observation & Threatened Species Spotlight -->
       <section id="species" class="space-y-6">
         <div class="max-w-2xl">
           <span class="text-xs font-bold uppercase tracking-wider text-forest-700">02 / Document</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-forest-950 mt-1">
-            Threatened &amp; Forest <span class="text-forest-600">Species Spotlight</span>
+            Field Observation &amp; <span class="text-forest-600">Species Spotlight</span>
           </h2>
           <p class="text-forest-800/80 mt-2 text-sm sm:text-base">
-            Species featured on our board that rely on safe habitats, clean water, and protection from hunting and environmental harm.
+            Interactive field photo captured by <strong>Matej Fabjan</strong> alongside threatened and forest species connected to UN SDG 15.
           </p>
         </div>
+
+        <!-- Interactive Field Observation Card (Lizard Photo by Matej Fabjan) -->
+        <article id="lizard-spotlight" class="rounded-3xl bg-white border border-earth-200 overflow-hidden shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 bg-forest-950 flex flex-col justify-between p-4 sm:p-5">
+              <div class="relative rounded-2xl overflow-hidden bg-forest-900 border border-forest-700/60 aspect-[3/4] max-h-[430px] mx-auto w-full flex items-center justify-center">
+                <img
+                  id="lizard-photo-img"
+                  src="20230311_144617(1).jpg"
+                  alt="Green lizard in grass photographed by Matej Fabjan"
+                  class="w-full h-full object-cover transition-transform duration-300"
+                  onerror="this.style.display='none'; document.getElementById('lizard-photo-fallback').classList.remove('hidden');"
+                />
+                <div id="lizard-photo-fallback" class="hidden p-6 text-center text-forest-100 space-y-2">
+                  <div class="text-4xl">🦎</div>
+                  <p class="text-sm font-semibold">Photo file: <code>20230311_144617(1).jpg</code></p>
+                  <p class="text-xs text-forest-200/80">Place <code>20230311_144617(1).jpg</code> in the same repository folder as <code>index.html</code> to display the image.</p>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-forest-800 flex items-center justify-between text-xs text-forest-200 gap-2">
+                <span>Photo by <strong class="text-white">Matej Fabjan</strong></span>
+                <span>Observed: March 11, 2023</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-forest-100 text-forest-800">
+                    Interactive Field Observation • Photo by Matej Fabjan
+                  </span>
+                  <span class="text-xs font-semibold text-earth-700">Family: Lacertidae</span>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-forest-950">
+                  Green Lizard (<span class="italic font-semibold">Lacerta viridis / Lacerta bilineata</span>)
+                </h3>
+
+                <p class="text-sm sm:text-base text-forest-900/85 leading-relaxed">
+                  Photographed in early spring grass by <strong class="text-forest-950">Matej Fabjan</strong>, this true lizard shows early-season coloration with greenish-speckled flanks and limbs and subtle bluish tinting near the head/throat. Click the interactive inspection tabs below to examine field clues, seasonal climate context, and SDG 15 protection links.
+                </p>
+
+                <!-- Interactive Inspection Tabs -->
+                <div class="pt-1">
+                  <div id="lizard-tabs" role="tablist" aria-label="Interactive lizard observation notes" class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      data-lizard-tab="identification"
+                      class="lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-700 text-white cursor-pointer transition-colors"
+                    >
+                      🦎 Species Clues
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-lizard-tab="climate"
+                      class="lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-earth-100 text-forest-900 hover:bg-earth-200 cursor-pointer transition-colors"
+                    >
+                      🌡️ Spring &amp; Climate Rhythm
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-lizard-tab="sdg15"
+                      class="lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-earth-100 text-forest-900 hover:bg-earth-200 cursor-pointer transition-colors"
+                    >
+                      🌿 SDG 15 Protection
+                    </button>
+                  </div>
+
+                  <div id="lizard-tab-panel" role="tabpanel" class="mt-3 rounded-2xl bg-earth-50 border border-earth-200 p-4 space-y-2 text-xs sm:text-sm text-forest-900">
+                    <p id="lizard-tab-text" class="leading-relaxed">
+                      This lizard belongs to the true lizard family (<em>Lacertidae</em>), likely a green lizard (<em>Lacerta viridis</em> or <em>Lacerta bilineata</em>), with speckled greenish flanks and limbs captured by <strong>Matej Fabjan</strong>.
+                    </p>
+                    <ul id="lizard-tab-points" class="space-y-1 text-forest-800">
+                      <li>• <strong>Photo by:</strong> Matej Fabjan (<code>20230311_144617(1).jpg</code>)</li>
+                      <li>• <strong>Traits:</strong> Speckled green-and-brown scales, long tail, and subtle bluish tint near the head/throat</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-earth-200 flex flex-wrap items-center justify-between gap-3 text-xs text-forest-800">
+                <span>Photographer: <strong>Matej Fabjan</strong></span>
+                <button
+                  type="button"
+                  id="lizard-quiz-jump"
+                  class="px-3.5 py-2 rounded-xl bg-forest-100 hover:bg-forest-200 text-forest-900 font-semibold cursor-pointer transition-colors"
+                >
+                  Check Related Board Answers ↑
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <div id="species-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </section>
@@ -658,6 +757,36 @@
         footerLeft: "SDG 15 — Life on Land: Threat to Animals • Single-File GitHub Pages Template",
       },
 
+      // Interactive observation notes for the lizard photo by Matej Fabjan
+      lizardObservation: {
+        photo: "20230311_144617(1).jpg",
+        photographer: "Matej Fabjan",
+        dateLabel: "Observed: March 11, 2023",
+        tabs: {
+          identification: {
+            text: "This lizard belongs to the true lizard family (Lacertidae), likely a green lizard (Lacerta viridis or Lacerta bilineata), photographed in grassy habitat by Matej Fabjan.",
+            points: [
+              "• Photo by: Matej Fabjan (20230311_144617(1).jpg)",
+              "• Traits: Speckled green-and-brown scales, long tail, and subtle bluish tint near the head/throat",
+            ],
+          },
+          climate: {
+            text: "Spotted on March 11, early-spring warmth wakes reptiles up, while climate shifts can alter seasonal timing, prey availability, and thermal stress.",
+            points: [
+              "• Board Connection: Animals feel climate change through shifting food sources, habitat changes, and thermal stress",
+              "• Seasonal Context: Early-spring coloration and basking behavior in grass",
+            ],
+          },
+          sdg15: {
+            text: "Small reptiles and ground wildlife rely on clean, trash-free vegetation and connected habitats protected under UN SDG 15.",
+            points: [
+              "• Board Connection: Prevent harm by recycling waste, keeping trash out of nature, and protecting wildlife",
+              "• Habitat Need: Undisturbed grassy edges, shrubs, and safe passage",
+            ],
+          },
+        },
+      },
+
       // Two credited authors with embedded YouTube videos
       authors: [
         {
@@ -670,10 +799,10 @@
         },
         {
           name: "Matej Fabjan",
-          role: "Co-Author • SDG 15 Board & Ecosystem Content",
-          bio: "Collaborated on the Life on Land board structure, endangered species examples, climate impact insights, and prevention actions.",
+          role: "Co-Author • SDG 15 Board, Field Photo & Ecosystem Content",
+          bio: "Collaborated on the Life on Land board structure, captured the spring lizard field photograph, and contributed endangered species and prevention ideas.",
           initials: "MF",
-          photo: "",
+          photo: "20230311_144617(1).jpg",
           youtubeUrl: "https://youtu.be/v7EHzx4ovik",
         },
       ],
@@ -864,205 +993,237 @@
       return match ? match[1] : "";
     }
 
-    function renderStaticContent() {
-      try {
-        document.title = `${SITE_CONFIG.brand.sdgNumber} — ${SITE_CONFIG.brand.sdgLabel} | COIL 2026`;
-        setTextById("header-badge", SITE_CONFIG.brand.badge);
-        setTextById("header-brand", SITE_CONFIG.brand.headerTitle);
-        setTextById("hero-tag", SITE_CONFIG.brand.heroTag);
-        setTextById("hero-sdg-num", SITE_CONFIG.brand.sdgNumber);
-        setTextById("hero-sdg-label", SITE_CONFIG.brand.sdgLabel);
+    function setupLizardInteractivity() {
+      const tabButtons = document.querySelectorAll(".lizard-tab-btn");
+      const tabText = document.getElementById("lizard-tab-text");
+      const tabPoints = document.getElementById("lizard-tab-points");
+      const jumpBtn = document.getElementById("lizard-quiz-jump");
+      const tabsData = SITE_CONFIG.lizardObservation?.tabs || {};
 
-        const heroTitleEl = document.getElementById("hero-title");
-        if (heroTitleEl) {
-          heroTitleEl.innerHTML = `${SITE_CONFIG.brand.heroTitleLine1}<br /><span class="text-forest-300">${SITE_CONFIG.brand.heroTitleAccent}</span>`;
-        }
+      function activateTab(key) {
+        const info = tabsData[key];
+        if (!info) return;
 
-        setTextById("hero-subtitle", SITE_CONFIG.brand.heroSubtitle);
-        setTextById("hero-callout-title", SITE_CONFIG.brand.calloutTitle);
-        setTextById("hero-callout-text", SITE_CONFIG.brand.calloutText);
-        setTextById("challenge-title", SITE_CONFIG.brand.challengeTitle);
-        setTextById("challenge-summary", SITE_CONFIG.brand.challengeSummary);
-
-        const authorNames = SITE_CONFIG.authors.map((a) => a.name).join(" & ");
-        setTextById("hero-authors-short", authorNames);
-        setTextById("footer-brand", SITE_CONFIG.brand.headerTitle);
-        setTextById("footer-left", SITE_CONFIG.brand.footerLeft);
-
-        const footerRight = document.getElementById("footer-right");
-        if (footerRight) {
-          footerRight.innerHTML = `Made by ${authorNames} · <a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">${SITE_CONFIG.brand.sdgNumber} ↗</a>`;
-        }
-
-        const qaGrid = document.getElementById("qa-grid");
-        if (qaGrid) {
-          qaGrid.innerHTML = SITE_CONFIG.qaCards
-            .map((card) => {
-              const isAmber = card.theme === "amber";
-              const cardBg = isAmber
-                ? "bg-amberCard-50 border-amberCard-200"
-                : "bg-skyCard-50 border-skyCard-200";
-              const badgeStyle = isAmber
-                ? "bg-amberCard-200/80 text-amber-950"
-                : "bg-skyCard-200/80 text-blue-950";
-              const bulletColor = isAmber ? "text-amber-700" : "text-blue-700";
-
-              const bulletsHtml = (card.points || [])
-                .map(
-                  (pt) =>
-                    `<li class="flex items-start gap-2 text-xs sm:text-sm text-forest-900/85">
-                      <span class="${bulletColor} font-bold mt-0.5">•</span>
-                      <span>${pt}</span>
-                    </li>`
-                )
-                .join("");
-
-              return `
-                <article class="rounded-2xl border ${cardBg} p-6 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-0.5">
-                  <div class="space-y-3">
-                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full ${badgeStyle}">
-                      ${card.badge}
-                    </span>
-                    <h3 class="text-lg sm:text-xl font-bold text-forest-950 leading-snug">
-                      ${card.question}
-                    </h3>
-                    <p class="text-sm sm:text-base text-forest-900 leading-relaxed font-medium">
-                      ${card.answer}
-                    </p>
-                  </div>
-                  <ul class="pt-3 border-t border-black/5 space-y-1.5">
-                    ${bulletsHtml}
-                  </ul>
-                </article>
-              `;
-            })
-            .join("");
-        }
-
-        const speciesGrid = document.getElementById("species-grid");
-        if (speciesGrid) {
-          speciesGrid.innerHTML = SITE_CONFIG.species
-            .map((item) => {
-              const mediaHtml = item.photo
-                ? `<img src="${item.photo}" alt="${item.name}" class="w-14 h-14 rounded-2xl object-cover border border-earth-200 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                   <div class="w-14 h-14 rounded-2xl bg-forest-100 text-2xl items-center justify-center shrink-0 hidden">${item.icon || "🌿"}</div>`
-                : `<div class="w-14 h-14 rounded-2xl bg-forest-100 text-2xl flex items-center justify-center shrink-0">${item.icon || "🌿"}</div>`;
-
-              return `
-                <article class="rounded-2xl bg-white border border-earth-200 p-5 flex flex-col justify-between gap-3">
-                  <div class="flex items-start gap-4">
-                    ${mediaHtml}
-                    <div class="min-w-0">
-                      <h3 class="font-bold text-lg text-forest-950 truncate">${item.name}</h3>
-                      <p class="text-xs font-semibold text-forest-700">${item.status}</p>
-                      <p class="text-xs text-earth-800 mt-0.5">Habitat: ${item.habitat}</p>
-                    </div>
-                  </div>
-                  <p class="text-sm text-forest-900/85 leading-relaxed">
-                    ${item.note}
-                  </p>
-                </article>
-              `;
-            })
-            .join("");
-        }
-
-        const journeyGrid = document.getElementById("journey-grid");
-        if (journeyGrid) {
-          journeyGrid.innerHTML = (SITE_CONFIG.journeySteps || [])
-            .map(
-              (item) => `
-                <div class="rounded-2xl bg-white border border-earth-200 p-5 space-y-1.5">
-                  <span class="text-xs font-extrabold text-forest-700">${item.step}</span>
-                  <h3 class="font-bold text-base text-forest-950">${item.title}</h3>
-                  <p class="text-xs sm:text-sm text-forest-900/85 leading-relaxed">${item.description}</p>
-                </div>
-              `
-            )
-            .join("");
-        }
-
-        setTextById("quote-text", `“${SITE_CONFIG.quote.text}”`);
-        setTextById("quote-author", `— ${SITE_CONFIG.quote.author}`);
-
-        const authorsGrid = document.getElementById("authors-grid");
-        if (authorsGrid) {
-          authorsGrid.innerHTML = SITE_CONFIG.authors
-            .map((author) => {
-              const avatarHtml = author.photo
-                ? `<img src="${author.photo}" alt="${author.name}" class="w-16 h-16 rounded-2xl object-cover border border-earth-200 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                   <div class="w-16 h-16 rounded-2xl bg-forest-700 text-white font-bold text-lg items-center justify-center shrink-0 hidden">${author.initials || "A"}</div>`
-                : `<div class="w-16 h-16 rounded-2xl bg-forest-700 text-white font-bold text-lg flex items-center justify-center shrink-0">${author.initials || "A"}</div>`;
-
-              const ytId = getYouTubeId(author.youtubeUrl);
-              const videoHtml = ytId
-                ? `<div class="mt-3 pt-3 border-t border-earth-200/80 space-y-2">
-                     <div class="text-xs font-semibold text-forest-800">Featured Video</div>
-                     <div class="w-full aspect-video rounded-xl overflow-hidden bg-forest-950 border border-earth-200">
-                       <iframe
-                         src="https://www.youtube.com/embed/${ytId}"
-                         title="${author.name} — Featured Video"
-                         class="w-full h-full"
-                         loading="lazy"
-                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                         allowfullscreen
-                       ></iframe>
-                     </div>
-                   </div>`
-                : "";
-
-              return `
-                <article class="rounded-2xl bg-white border border-earth-200 p-6 flex flex-col justify-between gap-3">
-                  <div class="flex items-start gap-4">
-                    ${avatarHtml}
-                    <div class="space-y-1.5 min-w-0">
-                      <h3 class="text-lg font-bold text-forest-950">${author.name}</h3>
-                      <p class="text-xs font-semibold uppercase tracking-wide text-forest-700">${author.role}</p>
-                      <p class="text-sm text-forest-900/85 leading-relaxed pt-1">${author.bio}</p>
-                    </div>
-                  </div>
-                  ${videoHtml}
-                </article>
-              `;
-            })
-            .join("");
-        }
-
-        setTextById("game-title", SITE_CONFIG.game.title);
-        setTextById("game-subtitle", SITE_CONFIG.game.subtitle);
-        document.querySelectorAll(".tool-card").forEach((card) => {
-          const toolKey = card.dataset.tool;
-          const cost = SITE_CONFIG.game.toolCosts[toolKey];
-          if (typeof cost === "number") {
-            card.dataset.cost = String(cost);
-            const costEl = card.querySelector(".tool-cost-val");
-            if (costEl) costEl.textContent = String(cost);
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.lizardTab === key;
+          btn.setAttribute("aria-selected", String(isActive));
+          if (isActive) {
+            btn.className =
+              "lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-700 text-white cursor-pointer transition-colors";
+          } else {
+            btn.className =
+              "lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-earth-100 text-forest-900 hover:bg-earth-200 cursor-pointer transition-colors";
           }
         });
-      } catch (err) {
-        console.error("Error rendering static content:", err);
+
+        if (tabText) tabText.textContent = info.text;
+        if (tabPoints) {
+          tabPoints.innerHTML = (info.points || [])
+            .map((pt) => `<li>${pt}</li>`)
+            .join("");
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.lizardTab));
+      });
+
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", () => {
+          const problemEl = document.getElementById("problem");
+          if (problemEl) problemEl.scrollIntoView({ behavior: "smooth" });
+        });
       }
     }
 
-    function setupMobileNav() {
-      const toggleBtn = document.getElementById("menu-toggle");
-      const mobileNav = document.getElementById("mobile-nav");
-      if (!toggleBtn || !mobileNav) return;
+    function renderStaticContent() {
+      const { brand, qaCards, species, journeySteps, quote, authors, game } = SITE_CONFIG;
 
-      toggleBtn.addEventListener("click", () => {
-        const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
-        toggleBtn.setAttribute("aria-expanded", String(!expanded));
+      setTextById("header-badge", brand.badge);
+      setTextById("header-brand", brand.headerTitle);
+      setTextById("hero-tag", brand.heroTag);
+      setTextById("hero-sdg-num", brand.sdgNumber);
+      setTextById("hero-sdg-label", brand.sdgLabel);
+      setTextById("hero-callout-title", brand.calloutTitle);
+      setTextById("hero-callout-text", brand.calloutText);
+      setTextById("challenge-title", brand.challengeTitle);
+      setTextById("challenge-summary", brand.challengeSummary);
+      setTextById("footer-brand", brand.headerTitle);
+      setTextById("footer-left", brand.footerLeft);
+
+      const heroTitleEl = document.getElementById("hero-title");
+      if (heroTitleEl) {
+        heroTitleEl.innerHTML = `${brand.heroTitleLine1}<br /><span class="text-forest-300">${brand.heroTitleAccent}</span>`;
+      }
+      setTextById("hero-subtitle", brand.heroSubtitle);
+
+      const namesShort = (authors || []).map((a) => a.name).join(" & ");
+      setTextById("hero-authors-short", namesShort || "Dominik Baloh & Matej Fabjan");
+
+      const footerRightEl = document.getElementById("footer-right");
+      if (footerRightEl) {
+        footerRightEl.innerHTML = `Made by ${namesShort || "Dominik Baloh & Matej Fabjan"} · <a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">UN SDG 15 ↗</a>`;
+      }
+
+      setTextById("game-title", game.title);
+      setTextById("game-subtitle", game.subtitle);
+
+      // Render Q&A Cards
+      const qaGrid = document.getElementById("qa-grid");
+      if (qaGrid) {
+        qaGrid.innerHTML = qaCards
+          .map((card) => {
+            const isAmber = card.theme === "amber";
+            const cardBg = isAmber
+              ? "bg-amberCard-50 border-amberCard-200"
+              : "bg-skyCard-50 border-skyCard-200";
+            const badgeBg = isAmber
+              ? "bg-amberCard-200/80 text-forest-950"
+              : "bg-skyCard-200/80 text-forest-950";
+            const bulletColor = isAmber ? "text-earth-700" : "text-forest-700";
+
+            return `
+              <article class="rounded-2xl ${cardBg} border p-6 shadow-sm flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${badgeBg}">
+                    ${card.badge}
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-bold text-forest-950 leading-snug">
+                    ${card.question}
+                  </h3>
+                  <p class="text-sm sm:text-base text-forest-900/90 leading-relaxed">
+                    ${card.answer}
+                  </p>
+                </div>
+                <ul class="space-y-1.5 pt-3 border-t border-black/10 text-xs sm:text-sm text-forest-900/85">
+                  ${card.points
+                    .map(
+                      (pt) => `<li class="flex items-start gap-2"><span class="${bulletColor} font-bold">•</span><span>${pt}</span></li>`
+                    )
+                    .join("")}
+                </ul>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // Render Species Spotlight Cards
+      const speciesGrid = document.getElementById("species-grid");
+      if (speciesGrid) {
+        speciesGrid.innerHTML = species
+          .map((sp) => {
+            const mediaHtml = sp.photo
+              ? `<img src="${sp.photo}" alt="${sp.name}" class="w-full h-36 object-cover rounded-xl mb-3" />`
+              : `<div class="w-12 h-12 rounded-2xl bg-forest-100 text-2xl flex items-center justify-center mb-3">${sp.icon}</div>`;
+
+            return `
+              <article class="rounded-2xl bg-white border border-earth-200 p-5 flex flex-col justify-between shadow-sm">
+                <div>
+                  ${mediaHtml}
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-forest-700">${sp.status}</span>
+                  <h3 class="text-lg font-bold text-forest-950 mt-0.5">${sp.name}</h3>
+                  <p class="text-xs font-medium text-earth-700 mt-1">Habitat: ${sp.habitat}</p>
+                  <p class="text-xs sm:text-sm text-forest-900/80 mt-2 leading-relaxed">${sp.note}</p>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // Render Journey Timeline
+      const journeyGrid = document.getElementById("journey-grid");
+      if (journeyGrid) {
+        journeyGrid.innerHTML = journeySteps
+          .map(
+            (item) => `
+              <article class="rounded-2xl bg-white border border-earth-200 p-5 space-y-2">
+                <span class="text-xs font-extrabold tracking-widest text-forest-600">${item.step}</span>
+                <h3 class="text-lg font-bold text-forest-950">${item.title}</h3>
+                <p class="text-sm text-forest-900/80 leading-relaxed">${item.description}</p>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      // Render Quote
+      setTextById("quote-text", `“${quote.text}”`);
+      setTextById("quote-author", `— ${quote.author}`);
+
+      // Render Authors & Embedded Videos
+      const authorsGrid = document.getElementById("authors-grid");
+      if (authorsGrid) {
+        authorsGrid.innerHTML = authors
+          .map((author, idx) => {
+            const avatarHtml = author.photo
+              ? `<img src="${author.photo}" alt="${author.name}" class="w-12 h-12 rounded-2xl object-cover shrink-0 border border-earth-200" />`
+              : `<div class="w-12 h-12 rounded-2xl ${
+                  idx === 0 ? "bg-forest-700 text-white" : "bg-earth-700 text-white"
+                } font-extrabold text-base flex items-center justify-center shrink-0">${author.initials}</div>`;
+
+            const videoId = getYouTubeId(author.youtubeUrl);
+            const videoHtml = videoId
+              ? `<div class="space-y-1.5">
+                   <div class="aspect-video w-full rounded-xl overflow-hidden bg-forest-950 border border-earth-200">
+                     <iframe
+                       class="w-full h-full"
+                       src="https://www.youtube.com/embed/${videoId}"
+                       title="${author.name} video"
+                       loading="lazy"
+                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                       allowfullscreen
+                     ></iframe>
+                   </div>
+                   <a href="${author.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-forest-700 hover:underline">
+                     Watch on YouTube ↗
+                   </a>
+                 </div>`
+              : `<div class="rounded-xl bg-earth-100/80 border border-dashed border-earth-300 px-4 py-3 text-xs text-forest-800">
+                   Add a YouTube link in <code>SITE_CONFIG.authors[${idx}].youtubeUrl</code> to embed a video.
+                 </div>`;
+
+            return `
+              <article class="rounded-2xl bg-white border border-earth-200 p-6 flex flex-col justify-between space-y-4 shadow-sm">
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3.5">
+                    ${avatarHtml}
+                    <div>
+                      <h3 class="text-lg font-bold text-forest-950">${author.name}</h3>
+                      <p class="text-xs font-semibold text-forest-700">${author.role}</p>
+                    </div>
+                  </div>
+                  <p class="text-sm text-forest-900/85 leading-relaxed">${author.bio}</p>
+                </div>
+                ${videoHtml}
+              </article>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener("click", () => {
+        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!expanded));
         mobileNav.classList.toggle("hidden");
       });
-
       mobileNav.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
-          toggleBtn.setAttribute("aria-expanded", "false");
           mobileNav.classList.add("hidden");
+          menuToggle.setAttribute("aria-expanded", "false");
         });
       });
     }
 
+    // =====================================================================
+    // ECOSYSTEM GUARDIAN GAME ENGINE (UN SDG 15)
+    // =====================================================================
     class SoundFX {
       constructor() {
         this.ctx = null;
@@ -1100,7 +1261,7 @@
           osc.start();
           osc.stop(this.ctx.currentTime + duration);
         } catch (e) {
-          // Ignore audio restriction errors
+          // Ignore audio context errors
         }
       }
 
@@ -1135,7 +1296,6 @@
     }
 
     const sfx = new SoundFX();
-
     const TILE_TYPES = {
       GRASS: "grass",
       FOREST: "forest",
@@ -1156,13 +1316,22 @@
       { emoji: "🐺", name: "Gray Wolf", points: 45 },
     ];
 
-    const gameCanvas = document.getElementById("gameCanvas");
-    const gameCtx = gameCanvas.getContext("2d");
-
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
     const GRID_COLS = 8;
     const GRID_ROWS = 5;
 
-    const ecoState = {
+    function getToolsConfig() {
+      const c = SITE_CONFIG.game.toolCosts;
+      return {
+        plant: { cost: c.plant, name: "Native Forest" },
+        ranger: { cost: c.ranger, name: "Eco-Ranger" },
+        water: { cost: c.water, name: "Wetland Oasis" },
+        corridor: { cost: c.corridor, name: "Bio-Corridor" },
+      };
+    }
+
+    const state = {
       running: false,
       paused: false,
       gameOver: false,
@@ -1185,42 +1354,30 @@
       lastTime: 0,
     };
 
-    function getToolCost(toolKey) {
-      return SITE_CONFIG.game.toolCosts[toolKey] ?? 20;
-    }
-
-    function spawnWildlifeOnTile(tile, awardBonus = true) {
-      const species = WILDLIFE_SPECIES[Math.floor(Math.random() * WILDLIFE_SPECIES.length)];
-      ecoState.wildlife.push({
-        emoji: species.emoji,
-        name: species.name,
-        c: tile.c + 0.5,
-        r: tile.r + 0.5,
-        targetC: tile.c + 0.5,
-        targetR: tile.r + 0.5,
-        hopPhase: Math.random() * Math.PI * 2,
-        moveTimer: 1 + Math.random() * 2,
+    function syncToolCostsToDom() {
+      const tools = getToolsConfig();
+      document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
+        const key = card.dataset.tool;
+        if (tools[key]) {
+          card.dataset.cost = String(tools[key].cost);
+          const costSpan = card.querySelector(".tool-cost-val");
+          if (costSpan) costSpan.textContent = String(tools[key].cost);
+        }
       });
-      ecoState.wildlifeSavedCount++;
-
-      if (awardBonus) {
-        ecoState.score += species.points;
-        sfx.playWildlife();
-        addFloatingText(tile.c + 0.5, tile.r + 0.3, `+${species.points} ${species.emoji} ${species.name}!`, "#fde047");
-      }
     }
 
-    function initEcoGrid() {
-      ecoState.grid = [];
+    function initGrid() {
+      state.grid = [];
       for (let r = 0; r < GRID_ROWS; r++) {
         const row = [];
         for (let c = 0; c < GRID_COLS; c++) {
           const rand = Math.random();
           let type = TILE_TYPES.GRASS;
-          const level = 2;
+          let level = 1;
 
           if (rand < 0.24) {
             type = TILE_TYPES.FOREST;
+            level = 2;
           } else if (rand < 0.32) {
             type = TILE_TYPES.WETLAND;
           } else if (rand < 0.56) {
@@ -1239,19 +1396,40 @@
             pulse: 0,
           });
         }
-        ecoState.grid.push(row);
+        state.grid.push(row);
       }
 
-      ecoState.wildlife = [];
-      ecoState.grid.flat().forEach((tile) => {
+      state.wildlife = [];
+      state.grid.flat().forEach((tile) => {
         if (tile.type === TILE_TYPES.FOREST && Math.random() < 0.4) {
           spawnWildlifeOnTile(tile, false);
         }
       });
     }
 
+    function spawnWildlifeOnTile(tile, awardBonus = true) {
+      const species = WILDLIFE_SPECIES[Math.floor(Math.random() * WILDLIFE_SPECIES.length)];
+      state.wildlife.push({
+        emoji: species.emoji,
+        name: species.name,
+        c: tile.c + 0.5,
+        r: tile.r + 0.5,
+        targetC: tile.c + 0.5,
+        targetR: tile.r + 0.5,
+        hopPhase: Math.random() * Math.PI * 2,
+        moveTimer: 1 + Math.random() * 2,
+      });
+      state.wildlifeSavedCount++;
+
+      if (awardBonus) {
+        state.score += species.points;
+        sfx.playWildlife();
+        addFloatingText(tile.c + 0.5, tile.r + 0.3, `+${species.points} ${species.emoji} ${species.name}!`, "#fde047");
+      }
+    }
+
     function addFloatingText(gridX, gridY, text, color = "#ffffff") {
-      ecoState.floatingTexts.push({
+      state.floatingTexts.push({
         gridX,
         gridY,
         text,
@@ -1265,7 +1443,7 @@
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 0.4 + Math.random() * 1.4;
-        ecoState.particles.push({
+        state.particles.push({
           gridX,
           gridY,
           vx: Math.cos(angle) * speed,
@@ -1290,20 +1468,21 @@
         const nr = r + dr;
         const nc = c + dc;
         if (nr >= 0 && nr < GRID_ROWS && nc >= 0 && nc < GRID_COLS) {
-          neighbors.push(ecoState.grid[nr][nc]);
+          neighbors.push(state.grid[nr][nc]);
         }
       }
       return neighbors;
     }
 
     function handleTileClick(r, c) {
-      if (!ecoState.running || ecoState.paused || ecoState.gameOver) return;
+      if (!state.running || state.paused || state.gameOver) return;
 
-      const tile = ecoState.grid[r][c];
-      const tool = ecoState.selectedTool;
-      const cost = getToolCost(tool);
+      const tile = state.grid[r][c];
+      const tool = state.selectedTool;
+      const tools = getToolsConfig();
+      const cost = tools[tool].cost;
 
-      if (ecoState.energy < cost) {
+      if (state.energy < cost) {
         sfx.playError();
         addFloatingText(c + 0.5, r + 0.4, "Not enough Eco-Energy!", "#f87171");
         return;
@@ -1316,7 +1495,7 @@
           tile.type = TILE_TYPES.FOREST;
           tile.level = 1;
           tile.pulse = 1;
-          ecoState.score += 15;
+          state.score += 15;
           sfx.playPlant();
           spawnParticles(c + 0.5, r + 0.5, "#56C02B", 14);
           addFloatingText(c + 0.5, r + 0.4, "+15 Forest Restored 🌲", "#86efac");
@@ -1324,7 +1503,7 @@
         } else if (tile.type === TILE_TYPES.FOREST && tile.level < 3) {
           tile.level++;
           tile.pulse = 1;
-          ecoState.score += 20;
+          state.score += 20;
           sfx.playPlant();
           spawnParticles(c + 0.5, r + 0.5, "#a3e635", 14);
           addFloatingText(c + 0.5, r + 0.4, "+20 Old-Growth Canopy 🌳", "#bef264");
@@ -1340,16 +1519,12 @@
           addFloatingText(c + 0.5, r + 0.4, "Clear threat or choose Meadow", "#fbbf24");
         }
       } else if (tool === "ranger") {
-        if (
-          tile.type === TILE_TYPES.FIRE ||
-          tile.type === TILE_TYPES.LOGGERS ||
-          tile.type === TILE_TYPES.INVASIVE
-        ) {
+        if (tile.type === TILE_TYPES.FIRE || tile.type === TILE_TYPES.LOGGERS || tile.type === TILE_TYPES.INVASIVE) {
           const prevType = tile.type;
           tile.type = TILE_TYPES.GRASS;
           tile.threatProgress = 0;
           tile.pulse = 1;
-          ecoState.score += 25;
+          state.score += 25;
           sfx.playRanger();
           spawnParticles(c + 0.5, r + 0.5, "#fbbf24", 16);
 
@@ -1366,15 +1541,11 @@
           addFloatingText(c + 0.5, r + 0.4, "No active threat on this tile", "#cbd5e1");
         }
       } else if (tool === "water") {
-        if (
-          tile.type === TILE_TYPES.DESERT ||
-          tile.type === TILE_TYPES.GRASS ||
-          tile.type === TILE_TYPES.FIRE
-        ) {
+        if (tile.type === TILE_TYPES.DESERT || tile.type === TILE_TYPES.GRASS || tile.type === TILE_TYPES.FIRE) {
           tile.type = TILE_TYPES.WETLAND;
           tile.threatProgress = 0;
           tile.pulse = 1;
-          ecoState.score += 25;
+          state.score += 25;
           sfx.playWater();
           spawnParticles(c + 0.5, r + 0.5, "#38bdf8", 16);
           addFloatingText(c + 0.5, r + 0.4, "+25 Wetland Restored 💧", "#7dd3fc");
@@ -1396,10 +1567,7 @@
         if (tile.type === TILE_TYPES.GRASS || tile.type === TILE_TYPES.FOREST) {
           const neighbors = getNeighbors(r, c);
           const hasAdjacentForest = neighbors.some(
-            (n) =>
-              n.type === TILE_TYPES.FOREST ||
-              n.type === TILE_TYPES.CORRIDOR ||
-              n.type === TILE_TYPES.WETLAND
+            (n) => n.type === TILE_TYPES.FOREST || n.type === TILE_TYPES.CORRIDOR || n.type === TILE_TYPES.WETLAND
           );
 
           if (!hasAdjacentForest) {
@@ -1410,7 +1578,7 @@
 
           tile.type = TILE_TYPES.CORRIDOR;
           tile.pulse = 1;
-          ecoState.score += 35;
+          state.score += 35;
           spawnWildlifeOnTile(tile, true);
           spawnParticles(c + 0.5, r + 0.5, "#a3e635", 18);
           actionSuccess = true;
@@ -1421,23 +1589,19 @@
       }
 
       if (actionSuccess) {
-        ecoState.energy -= cost;
-        updateEcoHUD();
+        state.energy -= cost;
+        updateHUD();
       }
     }
 
     function spawnThreat() {
-      const yearFactor = (ecoState.year - SITE_CONFIG.game.startYear) * 0.15;
-      const candidates = ecoState.grid
-        .flat()
-        .filter((t) => t.type === TILE_TYPES.FOREST || t.type === TILE_TYPES.GRASS);
-
+      const yearFactor = (state.year - SITE_CONFIG.game.startYear) * 0.15;
+      const candidates = state.grid.flat().filter((t) => t.type === TILE_TYPES.FOREST || t.type === TILE_TYPES.GRASS);
       if (candidates.length === 0) return;
 
       const target = candidates[Math.floor(Math.random() * candidates.length)];
       const neighbors = getNeighbors(target.r, target.c);
       const nearWetland = neighbors.some((n) => n.type === TILE_TYPES.WETLAND);
-
       const roll = Math.random();
 
       if (target.type === TILE_TYPES.FOREST) {
@@ -1463,20 +1627,19 @@
       }
     }
 
-    function updateEcoSimulation(dt) {
-      if (!ecoState.running || ecoState.paused || ecoState.gameOver) return;
+    function updateSimulation(dt) {
+      if (!state.running || state.paused || state.gameOver) return;
 
       let healthyPoints = 0;
       let degradedPoints = 0;
       const totalTiles = GRID_ROWS * GRID_COLS;
-
       let forestCount = 0;
       let wetlandCount = 0;
       let corridorCount = 0;
 
       for (let r = 0; r < GRID_ROWS; r++) {
         for (let c = 0; c < GRID_COLS; c++) {
-          const tile = ecoState.grid[r][c];
+          const tile = state.grid[r][c];
           tile.animOffset += dt * 2.5;
           if (tile.pulse > 0) tile.pulse = Math.max(0, tile.pulse - dt * 2.2);
 
@@ -1516,9 +1679,7 @@
                 if (wasFire) {
                   const neighbors = getNeighbors(r, c);
                   const flammable = neighbors.filter(
-                    (n) =>
-                      n.type === TILE_TYPES.FOREST &&
-                      !getNeighbors(n.r, n.c).some((wn) => wn.type === TILE_TYPES.WETLAND)
+                    (n) => n.type === TILE_TYPES.FOREST && !getNeighbors(n.r, n.c).some((wn) => wn.type === TILE_TYPES.WETLAND)
                   );
                   if (flammable.length > 0) {
                     const spreadTarget = flammable[Math.floor(Math.random() * flammable.length)];
@@ -1532,63 +1693,57 @@
         }
       }
 
-      ecoState.regenRate = Number(
-        (2.2 + forestCount * 0.35 + wetlandCount * 0.4 + corridorCount * 0.3).toFixed(1)
-      );
-      ecoState.energy = Math.min(ecoState.maxEnergy, ecoState.energy + ecoState.regenRate * dt);
-      ecoState.score += (corridorCount * 0.8 + ecoState.wildlife.length * 0.4) * dt;
+      state.maxEnergy = SITE_CONFIG.game.maxEnergy;
+      state.regenRate = Number((2.2 + forestCount * 0.35 + wetlandCount * 0.4 + corridorCount * 0.3).toFixed(1));
+      state.energy = Math.min(state.maxEnergy, state.energy + state.regenRate * dt);
+      state.score += (corridorCount * 0.8 + state.wildlife.length * 0.4) * dt;
 
       const healthPct = Math.min(100, Math.max(0, Math.round((healthyPoints / totalTiles) * 100)));
       const degradePct = Math.min(100, Math.max(0, Math.round((degradedPoints / totalTiles) * 100)));
 
       const secPerYear = Math.max(4, SITE_CONFIG.game.secondsPerYear || 11);
-      ecoState.yearProgress += dt / secPerYear;
-      if (ecoState.yearProgress >= 1) {
-        ecoState.yearProgress = 0;
-        ecoState.year++;
-        if (ecoState.year > SITE_CONFIG.game.targetYear) {
-          endEcoGame(true, healthPct);
+      state.yearProgress += dt / secPerYear;
+      if (state.yearProgress >= 1) {
+        state.yearProgress = 0;
+        state.year++;
+        if (state.year > SITE_CONFIG.game.targetYear) {
+          endGame(true, healthPct);
           return;
         } else {
           sfx.playWildlife();
-          addFloatingText(GRID_COLS / 2, GRID_ROWS / 2, `📅 Year ${ecoState.year} Reached!`, "#38bdf8");
+          addFloatingText(GRID_COLS / 2, GRID_ROWS / 2, `📅 Year ${state.year} Reached!`, "#38bdf8");
         }
       }
 
       if (healthPct >= 95 && degradePct === 0) {
-        endEcoGame(true, healthPct);
+        endGame(true, healthPct);
         return;
       }
 
       if (degradePct >= 85) {
-        endEcoGame(false, healthPct);
+        endGame(false, healthPct);
         return;
       }
 
-      const spawnInterval = Math.max(
-        2.6,
-        5.2 - (ecoState.year - SITE_CONFIG.game.startYear) * 0.45
-      );
-      ecoState.threatTimer += dt;
-      if (ecoState.threatTimer >= spawnInterval) {
-        ecoState.threatTimer = 0;
+      const spawnInterval = Math.max(2.6, 5.2 - (state.year - SITE_CONFIG.game.startYear) * 0.45);
+      state.threatTimer += dt;
+      if (state.threatTimer >= spawnInterval) {
+        state.threatTimer = 0;
         spawnThreat();
       }
 
-      ecoState.wildlife.forEach((animal) => {
+      state.wildlife.forEach((animal) => {
         animal.hopPhase += dt * 6;
         animal.moveTimer -= dt;
         if (animal.moveTimer <= 0) {
           animal.moveTimer = 2 + Math.random() * 3;
-          const safeTiles = ecoState.grid
-            .flat()
-            .filter(
-              (t) =>
-                t.type === TILE_TYPES.FOREST ||
-                t.type === TILE_TYPES.CORRIDOR ||
-                t.type === TILE_TYPES.WETLAND ||
-                t.type === TILE_TYPES.GRASS
-            );
+          const safeTiles = state.grid.flat().filter(
+            (t) =>
+              t.type === TILE_TYPES.FOREST ||
+              t.type === TILE_TYPES.CORRIDOR ||
+              t.type === TILE_TYPES.WETLAND ||
+              t.type === TILE_TYPES.GRASS
+          );
           if (safeTiles.length > 0) {
             const dest = safeTiles[Math.floor(Math.random() * safeTiles.length)];
             animal.targetC = dest.c + 0.25 + Math.random() * 0.5;
@@ -1599,32 +1754,32 @@
         animal.r += (animal.targetR - animal.r) * dt * 1.1;
       });
 
-      ecoState.particles.forEach((p) => {
+      state.particles.forEach((p) => {
         p.gridX += p.vx * dt;
         p.gridY += p.vy * dt;
         p.life -= dt;
       });
-      ecoState.particles = ecoState.particles.filter((p) => p.life > 0);
+      state.particles = state.particles.filter((p) => p.life > 0);
 
-      ecoState.floatingTexts.forEach((ft) => {
+      state.floatingTexts.forEach((ft) => {
         ft.gridY += ft.vy * dt;
         ft.alpha -= dt * 0.75;
       });
-      ecoState.floatingTexts = ecoState.floatingTexts.filter((ft) => ft.alpha > 0);
+      state.floatingTexts = state.floatingTexts.filter((ft) => ft.alpha > 0);
 
       const facts = SITE_CONFIG.game.facts || [];
       if (facts.length > 0) {
-        ecoState.factTimer += dt;
-        if (ecoState.factTimer >= 9) {
-          ecoState.factTimer = 0;
-          ecoState.factIndex = (ecoState.factIndex + 1) % facts.length;
+        state.factTimer += dt;
+        if (state.factTimer >= 9) {
+          state.factTimer = 0;
+          state.factIndex = (state.factIndex + 1) % facts.length;
           const banner = document.getElementById("fact-banner");
+          const currentFact = facts[state.factIndex];
+          const colonIdx = currentFact.indexOf(":");
           banner.style.opacity = "0";
           setTimeout(() => {
-            const currentFact = facts[ecoState.factIndex];
-            const splitIdx = currentFact.indexOf(":");
-            if (splitIdx > -1) {
-              banner.innerHTML = `🌍 <strong class="text-[#56C02B]">${currentFact.slice(0, splitIdx)}:</strong>${currentFact.slice(splitIdx + 1)}`;
+            if (colonIdx > -1) {
+              banner.innerHTML = `🌍 <strong class="text-[#56C02B]">${currentFact.slice(0, colonIdx)}:</strong>${currentFact.slice(colonIdx + 1)}`;
             } else {
               banner.textContent = `🌍 ${currentFact}`;
             }
@@ -1633,21 +1788,21 @@
         }
       }
 
-      updateEcoHUD(healthPct, degradePct);
+      updateHUD(healthPct, degradePct);
     }
 
-    function resizeGameCanvas() {
+    function resizeCanvas() {
       const wrapper = document.getElementById("canvas-wrapper");
       if (!wrapper) return;
       const rect = wrapper.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const dpr = window.devicePixelRatio || 1;
-      gameCanvas.width = rect.width * dpr;
-      gameCanvas.height = rect.height * dpr;
-      gameCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function drawRoundedRect(ctx, x, y, w, h, r) {
+    function drawRoundedRect(x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.lineTo(x + w - r, y);
@@ -1661,7 +1816,7 @@
       ctx.closePath();
     }
 
-    function drawThreatTimerBar(ctx, x, y, w, h, progress, color) {
+    function drawThreatTimerBar(x, y, w, h, progress, color) {
       const barW = w * 0.72;
       const barH = 4;
       const bx = x + (w - barW) / 2;
@@ -1672,34 +1827,33 @@
       ctx.fillRect(bx, by, barW * Math.min(1, progress), barH);
     }
 
-    function renderEcoGame() {
+    function render() {
       const wrapper = document.getElementById("canvas-wrapper");
       if (!wrapper) return;
       const width = wrapper.clientWidth;
       const height = wrapper.clientHeight;
       if (width <= 0 || height <= 0) return;
 
-      gameCtx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
-      const bgGrad = gameCtx.createLinearGradient(0, 0, 0, height);
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
       bgGrad.addColorStop(0, "#183325");
       bgGrad.addColorStop(1, "#102419");
-      gameCtx.fillStyle = bgGrad;
-      gameCtx.fillRect(0, 0, width, height);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
 
       const padX = width * 0.03;
       const topOffset = Math.max(42, height * 0.12);
       const padBottom = height * 0.03;
       const boardW = width - padX * 2;
       const boardH = height - topOffset - padBottom;
-
       const cellW = boardW / GRID_COLS;
       const cellH = boardH / GRID_ROWS;
       const gap = Math.min(cellW, cellH) * 0.07;
 
       for (let r = 0; r < GRID_ROWS; r++) {
         for (let c = 0; c < GRID_COLS; c++) {
-          const tile = ecoState.grid[r][c];
+          const tile = state.grid[r][c];
           const x = padX + c * cellW + gap / 2;
           const y = topOffset + r * cellH + gap / 2;
           const w = cellW - gap;
@@ -1743,148 +1897,144 @@
               break;
           }
 
-          gameCtx.save();
+          ctx.save();
           if (tile.pulse > 0) {
             const scale = 1 + Math.sin(tile.pulse * Math.PI) * 0.08;
-            gameCtx.translate(x + w / 2, y + h / 2);
-            gameCtx.scale(scale, scale);
-            gameCtx.translate(-(x + w / 2), -(y + h / 2));
+            ctx.translate(x + w / 2, y + h / 2);
+            ctx.scale(scale, scale);
+            ctx.translate(-(x + w / 2), -(y + h / 2));
           }
 
-          drawRoundedRect(gameCtx, x, y + 3, w, h, radius);
-          gameCtx.fillStyle = "rgba(0,0,0,0.32)";
-          gameCtx.fill();
+          drawRoundedRect(x, y + 3, w, h, radius);
+          ctx.fillStyle = "rgba(0,0,0,0.32)";
+          ctx.fill();
 
-          drawRoundedRect(gameCtx, x, y, w, h, radius);
-          gameCtx.fillStyle = fill;
-          gameCtx.fill();
-          gameCtx.lineWidth = 2;
-          gameCtx.strokeStyle = border;
-          gameCtx.stroke();
+          drawRoundedRect(x, y, w, h, radius);
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = border;
+          ctx.stroke();
 
           const cx = x + w / 2;
           const cy = y + h / 2;
           const iconSize = Math.min(w, h) * 0.52;
-          gameCtx.textAlign = "center";
-          gameCtx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
 
           if (tile.type === TILE_TYPES.GRASS) {
-            gameCtx.fillStyle = "rgba(134, 239, 172, 0.28)";
-            gameCtx.font = `${iconSize * 0.55}px sans-serif`;
-            gameCtx.fillText("🌱", cx, cy + 2);
+            ctx.fillStyle = "rgba(134, 239, 172, 0.28)";
+            ctx.font = `${iconSize * 0.55}px sans-serif`;
+            ctx.fillText("🌱", cx, cy + 2);
           } else if (tile.type === TILE_TYPES.FOREST) {
             const sway = Math.sin(tile.animOffset) * 2;
-            gameCtx.font = `${iconSize * (0.9 + tile.level * 0.1)}px sans-serif`;
+            ctx.font = `${iconSize * (0.9 + tile.level * 0.1)}px sans-serif`;
             const treeEmoji = tile.level === 3 ? "🌳" : "🌲";
-            gameCtx.fillText(treeEmoji, cx + sway, cy);
+            ctx.fillText(treeEmoji, cx + sway, cy);
             if (tile.level >= 2) {
-              gameCtx.font = `${iconSize * 0.58}px sans-serif`;
-              gameCtx.fillText("🌲", cx - w * 0.22, cy + h * 0.14);
+              ctx.font = `${iconSize * 0.58}px sans-serif`;
+              ctx.fillText("🌲", cx - w * 0.22, cy + h * 0.14);
             }
           } else if (tile.type === TILE_TYPES.WETLAND) {
             const ripple = Math.sin(tile.animOffset * 1.4) * 3;
-            gameCtx.strokeStyle = "rgba(125, 211, 252, 0.45)";
-            gameCtx.lineWidth = 1.5;
-            gameCtx.beginPath();
-            gameCtx.ellipse(cx, cy + 4, w * 0.28 + ripple, h * 0.16, 0, 0, Math.PI * 2);
-            gameCtx.stroke();
+            ctx.strokeStyle = "rgba(125, 211, 252, 0.45)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + 4, w * 0.28 + ripple, h * 0.16, 0, 0, Math.PI * 2);
+            ctx.stroke();
 
-            gameCtx.font = `${iconSize * 0.85}px sans-serif`;
-            gameCtx.fillText("💧", cx, cy - 2);
+            ctx.font = `${iconSize * 0.85}px sans-serif`;
+            ctx.fillText("💧", cx, cy - 2);
           } else if (tile.type === TILE_TYPES.CORRIDOR) {
-            gameCtx.strokeStyle = "rgba(190, 242, 100, 0.65)";
-            gameCtx.setLineDash([4, 4]);
-            gameCtx.lineWidth = 2;
-            gameCtx.strokeRect(x + 6, y + 6, w - 12, h - 12);
-            gameCtx.setLineDash([]);
+            ctx.strokeStyle = "rgba(190, 242, 100, 0.65)";
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + 6, y + 6, w - 12, h - 12);
+            ctx.setLineDash([]);
 
-            gameCtx.font = `${iconSize * 0.82}px sans-serif`;
-            gameCtx.fillText("🐾", cx, cy);
+            ctx.font = `${iconSize * 0.82}px sans-serif`;
+            ctx.fillText("🐾", cx, cy);
           } else if (tile.type === TILE_TYPES.DESERT) {
-            gameCtx.font = `${iconSize * 0.78}px sans-serif`;
-            gameCtx.fillText("🏜️", cx, cy);
+            ctx.font = `${iconSize * 0.78}px sans-serif`;
+            ctx.fillText("🏜️", cx, cy);
           } else if (tile.type === TILE_TYPES.FIRE) {
             const flicker = 1 + Math.sin(tile.animOffset * 4) * 0.12;
-            gameCtx.font = `${iconSize * 0.95 * flicker}px sans-serif`;
-            gameCtx.fillText("🔥", cx, cy - 2);
-            drawThreatTimerBar(gameCtx, x, y, w, h, tile.threatProgress / 6.5, "#f97316");
+            ctx.font = `${iconSize * 0.95 * flicker}px sans-serif`;
+            ctx.fillText("🔥", cx, cy - 2);
+            drawThreatTimerBar(x, y, w, h, tile.threatProgress / 6.5, "#f97316");
           } else if (tile.type === TILE_TYPES.LOGGERS) {
-            gameCtx.font = `${iconSize * 0.88}px sans-serif`;
-            gameCtx.fillText("🪓", cx, cy - 2);
-            drawThreatTimerBar(gameCtx, x, y, w, h, tile.threatProgress / 6.5, "#ef4444");
+            ctx.font = `${iconSize * 0.88}px sans-serif`;
+            ctx.fillText("🪓", cx, cy - 2);
+            drawThreatTimerBar(x, y, w, h, tile.threatProgress / 6.5, "#ef4444");
           } else if (tile.type === TILE_TYPES.INVASIVE) {
-            gameCtx.font = `${iconSize * 0.82}px sans-serif`;
-            gameCtx.fillText("🥀", cx, cy);
+            ctx.font = `${iconSize * 0.82}px sans-serif`;
+            ctx.fillText("🥀", cx, cy);
           }
 
-          if (
-            ecoState.hoverTile &&
-            ecoState.hoverTile.r === r &&
-            ecoState.hoverTile.c === c &&
-            ecoState.running
-          ) {
-            drawRoundedRect(gameCtx, x, y, w, h, radius);
-            gameCtx.strokeStyle = "#ffffff";
-            gameCtx.lineWidth = 2.5;
-            gameCtx.stroke();
+          if (state.hoverTile && state.hoverTile.r === r && state.hoverTile.c === c && state.running) {
+            drawRoundedRect(x, y, w, h, radius);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
           }
 
-          gameCtx.restore();
+          ctx.restore();
         }
       }
 
-      ecoState.wildlife.forEach((animal) => {
+      state.wildlife.forEach((animal) => {
         const wx = padX + animal.c * cellW;
         const wy = topOffset + animal.r * cellH - Math.abs(Math.sin(animal.hopPhase)) * 4;
         const size = Math.min(cellW, cellH) * 0.42;
 
-        gameCtx.font = `${size}px sans-serif`;
-        gameCtx.textAlign = "center";
-        gameCtx.textBaseline = "middle";
-        gameCtx.fillText(animal.emoji, wx, wy);
+        ctx.font = `${size}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(animal.emoji, wx, wy);
       });
 
-      ecoState.particles.forEach((p) => {
+      state.particles.forEach((p) => {
         const px = padX + p.gridX * cellW;
         const py = topOffset + p.gridY * cellH;
-        gameCtx.globalAlpha = Math.max(0, p.life);
-        gameCtx.fillStyle = p.color;
-        gameCtx.beginPath();
-        gameCtx.arc(px, py, p.size, 0, Math.PI * 2);
-        gameCtx.fill();
-        gameCtx.globalAlpha = 1.0;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
       });
 
-      ecoState.floatingTexts.forEach((ft) => {
+      state.floatingTexts.forEach((ft) => {
         const fx = padX + ft.gridX * cellW;
         const fy = topOffset + ft.gridY * cellH;
-        gameCtx.save();
-        gameCtx.globalAlpha = Math.max(0, ft.alpha);
-        gameCtx.font = `bold ${Math.max(12, cellW * 0.16)}px Inter, sans-serif`;
-        gameCtx.textAlign = "center";
-        gameCtx.fillStyle = "#091710";
-        gameCtx.fillText(ft.text, fx + 1, fy + 1);
-        gameCtx.fillStyle = ft.color;
-        gameCtx.fillText(ft.text, fx, fy);
-        gameCtx.restore();
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.alpha);
+        ctx.font = `bold ${Math.max(12, cellW * 0.16)}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#091710";
+        ctx.fillText(ft.text, fx + 1, fy + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, fx, fy);
+        ctx.restore();
       });
     }
 
-    function updateEcoHUD(healthPct = null, degradePct = null) {
-      document.getElementById("stat-energy").textContent = Math.floor(ecoState.energy);
-      document.getElementById("stat-regen").textContent = `(+${ecoState.regenRate}/s)`;
-      document.getElementById("stat-score").textContent = Math.floor(ecoState.score);
-      document.getElementById("stat-year").textContent = ecoState.year;
+    function updateHUD(healthPct = null, degradePct = null) {
+      setTextById("stat-energy", String(Math.floor(state.energy)));
+      setTextById("stat-regen", `(+${state.regenRate}/s)`);
+      setTextById("stat-score", String(Math.floor(state.score)));
+      setTextById("stat-year", String(state.year));
 
       if (healthPct !== null && degradePct !== null) {
-        document.getElementById("health-pct").textContent = `${healthPct}%`;
-        document.getElementById("degrade-pct").textContent = `${degradePct}%`;
-        document.getElementById("health-bar").style.width = `${healthPct}%`;
+        setTextById("health-pct", `${healthPct}%`);
+        setTextById("degrade-pct", `${degradePct}%`);
+        const bar = document.getElementById("health-bar");
+        if (bar) bar.style.width = `${healthPct}%`;
       }
 
       document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
         const cost = Number(card.dataset.cost);
-        if (ecoState.energy < cost) {
+        if (state.energy < cost) {
           card.classList.add("disabled");
         } else {
           card.classList.remove("disabled");
@@ -1892,8 +2042,8 @@
       });
     }
 
-    function selectEcoTool(toolKey) {
-      ecoState.selectedTool = toolKey;
+    function selectTool(toolKey) {
+      state.selectedTool = toolKey;
       document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
         if (card.dataset.tool === toolKey) {
           card.classList.add("active");
@@ -1903,34 +2053,35 @@
       });
     }
 
-    function startEcoGame() {
+    function startGame() {
+      syncToolCostsToDom();
       sfx.init();
-      ecoState.running = true;
-      ecoState.paused = false;
-      ecoState.gameOver = false;
-      ecoState.energy = SITE_CONFIG.game.initialEnergy;
-      ecoState.maxEnergy = SITE_CONFIG.game.maxEnergy;
-      ecoState.score = 0;
-      ecoState.year = SITE_CONFIG.game.startYear;
-      ecoState.yearProgress = 0;
-      ecoState.threatTimer = 1.5;
-      ecoState.wildlifeSavedCount = 0;
-      ecoState.particles = [];
-      ecoState.floatingTexts = [];
+      state.running = true;
+      state.paused = false;
+      state.gameOver = false;
+      state.energy = SITE_CONFIG.game.initialEnergy;
+      state.maxEnergy = SITE_CONFIG.game.maxEnergy;
+      state.score = 0;
+      state.year = SITE_CONFIG.game.startYear;
+      state.yearProgress = 0;
+      state.threatTimer = 1.5;
+      state.wildlifeSavedCount = 0;
+      state.particles = [];
+      state.floatingTexts = [];
 
-      initEcoGrid();
-      selectEcoTool("plant");
-      updateEcoHUD(52, 24);
+      initGrid();
+      selectTool("plant");
+      updateHUD(52, 24);
+      resizeCanvas();
 
       document.getElementById("screen-start").classList.add("hidden");
       document.getElementById("screen-end").classList.add("hidden");
-      resizeGameCanvas();
       sfx.playPlant();
     }
 
-    function endEcoGame(victory, healthPct) {
-      ecoState.running = false;
-      ecoState.gameOver = true;
+    function endGame(victory, healthPct) {
+      state.running = false;
+      state.gameOver = true;
 
       const endScreen = document.getElementById("screen-end");
       const endIcon = document.getElementById("end-icon");
@@ -1953,18 +2104,19 @@
         sfx.playAlert();
       }
 
-      document.getElementById("end-score").textContent = Math.floor(ecoState.score);
-      document.getElementById("end-health").textContent = `${healthPct}%`;
-      document.getElementById("end-wildlife").textContent = ecoState.wildlifeSavedCount;
+      setTextById("end-score", String(Math.floor(state.score)));
+      setTextById("end-health", `${healthPct}%`);
+      setTextById("end-wildlife", String(state.wildlifeSavedCount));
 
       endScreen.classList.remove("hidden");
     }
 
-    function getEcoGridCoordsFromEvent(e) {
-      const rect = gameCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    function getGridCoordsFromEvent(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
 
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
       const x = clientX - rect.left;
       const y = clientY - rect.top;
 
@@ -1983,91 +2135,90 @@
       return null;
     }
 
-    function attachEcoListeners() {
-      gameCanvas.addEventListener("mousemove", (e) => {
-        ecoState.hoverTile = getEcoGridCoordsFromEvent(e);
+    canvas.addEventListener("mousemove", (e) => {
+      state.hoverTile = getGridCoordsFromEvent(e);
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      state.hoverTile = null;
+    });
+
+    canvas.addEventListener("click", (e) => {
+      const coords = getGridCoordsFromEvent(e);
+      if (coords) handleTileClick(coords.r, coords.c);
+    });
+
+    canvas.addEventListener(
+      "touchstart",
+      (e) => {
+        const coords = getGridCoordsFromEvent(e);
+        if (coords) {
+          state.hoverTile = coords;
+          handleTileClick(coords.r, coords.c);
+        }
+      },
+      { passive: true }
+    );
+
+    document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        selectTool(card.dataset.tool);
       });
+    });
 
-      gameCanvas.addEventListener("mouseleave", () => {
-        ecoState.hoverTile = null;
-      });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "1") selectTool("plant");
+      if (e.key === "2") selectTool("ranger");
+      if (e.key === "3") selectTool("water");
+      if (e.key === "4") selectTool("corridor");
+    });
 
-      gameCanvas.addEventListener("click", (e) => {
-        const coords = getEcoGridCoordsFromEvent(e);
-        if (coords) handleTileClick(coords.r, coords.c);
-      });
+    document.getElementById("btn-start-game").addEventListener("click", startGame);
+    document.getElementById("btn-restart").addEventListener("click", startGame);
+    document.getElementById("game-reset-btn").addEventListener("click", startGame);
 
-      gameCanvas.addEventListener(
-        "touchstart",
-        (e) => {
-          const coords = getEcoGridCoordsFromEvent(e);
-          if (coords) {
-            ecoState.hoverTile = coords;
-            handleTileClick(coords.r, coords.c);
-          }
-        },
-        { passive: true }
-      );
-
-      document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          selectEcoTool(card.dataset.tool);
-        });
-      });
-
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "1") selectEcoTool("plant");
-        if (e.key === "2") selectEcoTool("ranger");
-        if (e.key === "3") selectEcoTool("water");
-        if (e.key === "4") selectEcoTool("corridor");
-      });
-
-      document.getElementById("btn-start-game").addEventListener("click", startEcoGame);
-      document.getElementById("game-reset-btn").addEventListener("click", startEcoGame);
-      document.getElementById("btn-restart").addEventListener("click", startEcoGame);
-
-      const guideModal = document.getElementById("screen-guide");
-      document.getElementById("btn-guide").addEventListener("click", () => {
-        ecoState.paused = true;
-        guideModal.classList.remove("hidden");
-      });
-      document.getElementById("btn-open-guide-start").addEventListener("click", () => {
-        guideModal.classList.remove("hidden");
-      });
-      const closeGuide = () => {
-        guideModal.classList.add("hidden");
-        ecoState.paused = false;
-      };
-      document.getElementById("btn-close-guide").addEventListener("click", closeGuide);
-      document.getElementById("btn-close-guide-bottom").addEventListener("click", closeGuide);
-
-      document.getElementById("btn-mute").addEventListener("click", (e) => {
-        sfx.muted = !sfx.muted;
-        e.currentTarget.textContent = sfx.muted ? "🔇" : "🔊";
-      });
-    }
-
-    function ecoGameLoop(timestamp) {
-      if (!ecoState.lastTime) ecoState.lastTime = timestamp;
-      const dt = Math.min(0.1, (timestamp - ecoState.lastTime) / 1000);
-      ecoState.lastTime = timestamp;
-
-      updateEcoSimulation(dt);
-      renderEcoGame();
-
-      requestAnimationFrame(ecoGameLoop);
-    }
-
-    window.addEventListener("resize", resizeGameCanvas);
-
-    window.onload = function () {
-      setupMobileNav();
-      renderStaticContent();
-      initEcoGrid();
-      attachEcoListeners();
-      resizeGameCanvas();
-      requestAnimationFrame(ecoGameLoop);
+    const guideModal = document.getElementById("screen-guide");
+    document.getElementById("btn-guide").addEventListener("click", () => {
+      state.paused = true;
+      guideModal.classList.remove("hidden");
+    });
+    document.getElementById("btn-open-guide-start").addEventListener("click", () => {
+      guideModal.classList.remove("hidden");
+    });
+    const closeGuide = () => {
+      guideModal.classList.add("hidden");
+      state.paused = false;
     };
+    document.getElementById("btn-close-guide").addEventListener("click", closeGuide);
+    document.getElementById("btn-close-guide-bottom").addEventListener("click", closeGuide);
+
+    document.getElementById("btn-mute").addEventListener("click", (e) => {
+      sfx.muted = !sfx.muted;
+      e.currentTarget.textContent = sfx.muted ? "🔇" : "🔊";
+    });
+
+    function gameLoop(timestamp) {
+      if (!state.lastTime) state.lastTime = timestamp;
+      const dt = Math.min(0.1, (timestamp - state.lastTime) / 1000);
+      state.lastTime = timestamp;
+
+      updateSimulation(dt);
+      render();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStaticContent();
+      setupLizardInteractivity();
+      syncToolCostsToDom();
+      initGrid();
+      updateHUD(52, 24);
+      resizeCanvas();
+      requestAnimationFrame(gameLoop);
+    });
   </script>
 </body>
 </html>
