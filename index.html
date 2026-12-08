@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="COIL SDG 15 interactive showcase: Life on Land — Threat to Animals" />
+  <title>SDG 15 — Life on Land: Threat to Animals | COIL 2026</title>
+
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter font family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Configure earthy forest-green and warm nature theme tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              50: '#f3f7f4',
+              100: '#e2ede4',
+              200: '#c3d9c8',
+              300: '#97bea2',
+              400: '#659c76',
+              500: '#417d55',
+              600: '#2f6241',
+              700: '#264e35',
+              800: '#203f2c',
+              900: '#1b3425',
+              950: '#0e1d14',
+            },
+            earth: {
+              50: '#faf7f2',
+              100: '#f2ece1',
+              200: '#e3d6c2',
+              300: '#d0ba9b',
+              400: '#ba9a70',
+              500: '#a88254',
+              600: '#997047',
+              700: '#7f5b3c',
+              800: '#684c35',
+              900: '#56402e',
+            },
+            amberCard: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+            },
+            skyCard: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf7f2;
+      color: #1b3425;
+      overflow-x: hidden;
+    }
+
+    .nature-hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(101, 156, 118, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(186, 154, 112, 0.22), transparent 45%),
+        linear-gradient(135deg, #1b3425 0%, #264e35 55%, #375a3a 100%);
+    }
+
+    .game-btn {
+      transition: all 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+    .game-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(86, 192, 43, 0.25), 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+    .game-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+    .game-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .tool-card {
+      transition: all 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      background: rgba(27, 59, 43, 0.82);
+    }
+    .tool-card:hover:not(.disabled) {
+      border-color: rgba(86, 192, 43, 0.65);
+      background: rgba(38, 79, 58, 0.95);
+      transform: translateY(-2px);
+    }
+    .tool-card.active {
+      border-color: #56C02B;
+      background: linear-gradient(145deg, rgba(86, 192, 43, 0.28), rgba(63, 126, 68, 0.5));
+      box-shadow: 0 0 16px rgba(86, 192, 43, 0.4);
+      transform: translateY(-2px);
+    }
+    .tool-card.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #canvas-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      aspect-ratio: 16 / 10;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(86, 192, 43, 0.35);
+      background: #1a3326;
+    }
+
+    @media (max-width: 640px) {
+      #canvas-wrapper {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      background: rgba(10, 22, 16, 0.84);
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .pulse-badge {
+      animation: pulseSlow 2.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-600 selection:text-white">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-forest-500 focus:text-white">
+    Skip to content
+  </a>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-forest-950/90 backdrop-blur-md border-b border-forest-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 min-w-0">
+        <span id="header-badge" class="w-9 h-9 rounded-xl bg-forest-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+          15
+        </span>
+        <span id="header-brand" class="font-bold text-sm sm:text-base tracking-tight truncate">
+          COIL / SDG 15 LAB
+        </span>
+      </a>
+
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" class="md:hidden px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold cursor-pointer">
+        ☰ Menu
+      </button>
+
+      <nav id="navlinks" aria-label="Main navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-forest-100">
+        <a href="#problem" class="hover:text-white transition-colors">The Problem</a>
+        <a href="#species" class="hover:text-white transition-colors">Species &amp; Field Photo</a>
+        <a href="#game" class="hover:text-white transition-colors">Game</a>
+        <a href="#journey" class="hover:text-white transition-colors">Our Journey</a>
+        <a href="#team" class="hover:text-white transition-colors">Our Team</a>
+      </nav>
+
+      <a href="#game" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-forest-500 hover:bg-forest-400 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0">
+        Play Game →
+      </a>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-forest-800 bg-forest-950 px-4 py-3 space-y-2 text-sm font-medium text-forest-100">
+      <a href="#problem" class="block py-1.5 hover:text-white">The Problem</a>
+      <a href="#species" class="block py-1.5 hover:text-white">Species &amp; Field Photo</a>
+      <a href="#game" class="block py-1.5 hover:text-white">Game</a>
+      <a href="#journey" class="block py-1.5 hover:text-white">Our Journey</a>
+      <a href="#team" class="block py-1.5 hover:text-white">Our Team</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section id="home" class="nature-hero-bg text-white py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-forest-800">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span id="hero-tag" class="inline-block text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-white/10 text-forest-100 border border-white/15">
+            COIL PROJECT 2026 • UN SDG 15
+          </span>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-forest-500/25 text-forest-100 border border-forest-400/30">
+            <span id="hero-sdg-num" class="font-extrabold text-amberCard-300">SDG 15</span>
+            <span id="hero-sdg-label">Life on Land • Threat to Animals</span>
+          </div>
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Protect life on land.<br />
+            <span class="text-forest-300">Shape the final consequence.</span>
+          </h1>
+          <p id="hero-subtitle" class="text-base sm:text-lg text-forest-100/90 leading-relaxed max-w-2xl">
+            How do pollution, hunting, habitat loss, and climate change threaten animals on land—and how can protected spaces, everyday prevention, and restoration change the outcome?
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#game" class="px-5 py-3 rounded-2xl bg-forest-500 hover:bg-forest-400 text-white font-semibold text-sm transition-colors">
+              Play Ecosystem Guardian ↗
+            </a>
+            <a href="#species" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition-colors">
+              Explore Lizard Field Photo →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6 sm:p-7 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amberCard-200">Final Consequence</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-forest-500/30 text-forest-100">Goal 15</span>
+            </div>
+            <h2 id="hero-callout-title" class="text-xl font-bold text-white">
+              Helping Animals &amp; Protecting Habitats
+            </h2>
+            <p id="hero-callout-text" class="text-sm text-forest-100/90 leading-relaxed">
+              Keeping endangered animals in protected environments, stopping pollution and hunting, and adapting to climate pressures shape the final consequence for terrestrial wildlife.
+            </p>
+            <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-forest-200">
+              <span>Created by</span>
+              <span id="hero-authors-short" class="font-semibold text-white">Dominik Baloh &amp; Matej Fabjan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
+      <!-- 01 / The Problem & Board Q&A -->
+      <section id="problem" class="space-y-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-700">01 / Understand</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-forest-950 mt-1">
+            Threat to Animals: <span class="text-forest-600">Questions &amp; Answers</span>
+          </h2>
+          <p class="text-forest-800/80 mt-2 text-sm sm:text-base">
+            Key ideas from our SDG 15 board on helping endangered animals, how humans harm wildlife, how animals feel climate change, and how we prevent harm.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-earth-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Our Challenge</span>
+            <h3 id="challenge-title" class="text-lg sm:text-xl font-bold text-forest-950">
+              Endangered animals face habitat loss, pollution, hunting, and climate stress.
+            </h3>
+            <p id="challenge-summary" class="text-sm text-forest-900/85 leading-relaxed">
+              Wild animals depend on healthy forests, clean environments, and stable seasonal rhythms. When humans pollute nature, hunt endangered species, or drive climate shifts, wildlife faces food shortages, altered habitats, and thermal stress.
+            </p>
+          </div>
+          <a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-forest-700 hover:text-forest-950 underline underline-offset-4 shrink-0">
+            Learn more about SDG 15 ↗
+          </a>
+        </div>
+
+        <div id="qa-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- 02 / Interactive Field Observation & Real Wildlife Photo Gallery -->
+      <section id="species" class="space-y-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-700">02 / Document</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-forest-950 mt-1">
+            Field Observation &amp; <span class="text-forest-600">Species Spotlight</span>
+          </h2>
+          <p class="text-forest-800/80 mt-2 text-sm sm:text-base">
+            Interactive lizard field photo captured by <strong>Matej Fabjan</strong> alongside our real wildlife &amp; nature photo gallery connected to UN SDG 15. Click any photo to inspect it in full view.
+          </p>
+        </div>
+
+        <!-- Interactive Field Observation Card (Lizard Photo by Matej Fabjan) -->
+        <article id="lizard-spotlight" class="rounded-3xl bg-white border border-earth-200 overflow-hidden shadow-sm">
+          <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-0">
+            <!-- Natural portrait framing without cropping or stretching -->
+            <div class="md:col-span-5 bg-forest-950 p-5 sm:p-6 flex flex-col items-center justify-between border-b md:border-b-0 md:border-r border-forest-800">
+              <div class="relative w-full flex items-center justify-center rounded-2xl bg-[#13261b] p-3 border border-forest-800/80 overflow-hidden">
+                <div id="lizard-photo-stage" class="relative inline-flex items-center justify-center transition-transform duration-300 ease-out origin-center">
+                  <img
+                    id="lizard-photo-img"
+                    src="20230311_144617(1).jpg"
+                    alt="Green lizard in grass photographed by Matej Fabjan"
+                    class="w-auto max-w-full h-auto max-h-[420px] object-contain rounded-xl block shadow-md select-none"
+                    onerror="this.style.display='none'; document.getElementById('lizard-photo-fallback').classList.remove('hidden');"
+                  />
+
+                  <!-- Interactive Hotspots over the Lizard Photo -->
+                  <button
+                    type="button"
+                    data-hotspot="head"
+                    aria-label="Inspect head and throat coloration"
+                    title="Head &amp; Throat"
+                    class="lizard-hotspot absolute top-[62%] left-[64%] -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-amberCard-300/90 hover:bg-amberCard-200 text-forest-950 font-extrabold text-xs border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition-transform hover:scale-110"
+                  >
+                    1
+                  </button>
+                  <button
+                    type="button"
+                    data-hotspot="flanks"
+                    aria-label="Inspect speckled green flanks and limbs"
+                    title="Speckled Flanks &amp; Limbs"
+                    class="lizard-hotspot absolute top-[46%] left-[44%] -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-forest-400/95 hover:bg-forest-300 text-forest-950 font-extrabold text-xs border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition-transform hover:scale-110"
+                  >
+                    2
+                  </button>
+                  <button
+                    type="button"
+                    data-hotspot="habitat"
+                    aria-label="Inspect spring grass habitat"
+                    title="Spring Grass Habitat"
+                    class="lizard-hotspot absolute top-[22%] left-[52%] -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-skyCard-300/95 hover:bg-skyCard-200 text-forest-950 font-extrabold text-xs border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition-transform hover:scale-110"
+                  >
+                    3
+                  </button>
+                </div>
+
+                <div id="lizard-photo-fallback" class="hidden p-6 text-center text-forest-100 space-y-2">
+                  <div class="text-4xl">🦎</div>
+                  <p class="text-sm font-semibold">Photo file: <code>20230311_144617(1).jpg</code></p>
+                  <p class="text-xs text-forest-200/80">Place <code>20230311_144617(1).jpg</code> in the same repository folder as <code>index.html</code> to display the image.</p>
+                </div>
+              </div>
+
+              <!-- Interactive Photo Controls (Zoom & Full-View Lightbox) -->
+              <div class="w-full mt-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-forest-200">Photo by <strong class="text-white">Matej Fabjan</strong></span>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="lizard-zoom-btn"
+                    class="px-2.5 py-1.5 rounded-lg bg-forest-800 hover:bg-forest-700 text-xs font-semibold text-forest-100 border border-forest-700 cursor-pointer transition-colors"
+                  >
+                    🔍 Zoom: 1x
+                  </button>
+                  <button
+                    type="button"
+                    id="lizard-lightbox-open"
+                    class="px-2.5 py-1.5 rounded-lg bg-forest-600 hover:bg-forest-500 text-xs font-semibold text-white cursor-pointer transition-colors"
+                  >
+                    ⛶ Full View
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Observation Details & Interactive Inspection Tabs -->
+            <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-forest-100 text-forest-800">
+                    Interactive Field Observation • Photo by Matej Fabjan
+                  </span>
+                  <span class="text-xs font-semibold text-earth-700">Family: Lacertidae</span>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-forest-950">
+                  Green Lizard (<span class="italic font-semibold">Lacerta viridis / Lacerta bilineata</span>)
+                </h3>
+
+                <p class="text-sm sm:text-base text-forest-900/85 leading-relaxed">
+                  Photographed in early spring grass by <strong class="text-forest-950">Matej Fabjan</strong>, this true lizard shows early-season coloration with greenish-speckled flanks and limbs and subtle bluish tinting near the head/throat. Click numbered pins on the photo or switch tabs below to inspect details.
+                </p>
+
+                <div class="pt-1">
+                  <div id="lizard-tabs" role="tablist" aria-label="Interactive lizard observation notes" class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      data-lizard-tab="identification"
+                      class="lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-700 text-white cursor-pointer transition-colors"
+                    >
+                      🦎 Species Clues
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-lizard-tab="climate"
+                      class="lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-earth-100 text-forest-900 hover:bg-earth-200 cursor-pointer transition-colors"
+                    >
+                      🌡️ Spring &amp; Climate Rhythm
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-lizard-tab="sdg15"
+                      class="lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-earth-100 text-forest-900 hover:bg-earth-200 cursor-pointer transition-colors"
+                    >
+                      🌿 SDG 15 Protection
+                    </button>
+                  </div>
+
+                  <div id="lizard-tab-panel" role="tabpanel" class="mt-3 rounded-2xl bg-earth-50 border border-earth-200 p-4 space-y-2 text-xs sm:text-sm text-forest-900">
+                    <p id="lizard-tab-text" class="leading-relaxed">
+                      This lizard belongs to the true lizard family (<em>Lacertidae</em>), likely a green lizard (<em>Lacerta viridis</em> or <em>Lacerta bilineata</em>), with speckled greenish flanks and limbs captured by <strong>Matej Fabjan</strong>.
+                    </p>
+                    <ul id="lizard-tab-points" class="space-y-1 text-forest-800">
+                      <li>• <strong>Photo by:</strong> Matej Fabjan (<code>20230311_144617(1).jpg</code>)</li>
+                      <li>• <strong>Traits:</strong> Speckled green-and-brown scales, long tail, and subtle bluish tint near the head/throat</li>
+                    </ul>
+                  </div>
+
+                  <!-- Hotspot Detail Callout -->
+                  <div id="lizard-hotspot-detail" class="mt-3 rounded-2xl bg-forest-50 border border-forest-200 p-3.5 text-xs sm:text-sm text-forest-950 flex items-start justify-between gap-3">
+                    <div>
+                      <span id="lizard-hotspot-badge" class="font-bold text-forest-800">Pin 1 • Head &amp; Throat:</span>
+                      <span id="lizard-hotspot-desc" class="text-forest-900/90">
+                        Subtle bluish-gray tones near the side of the head and throat alongside early-spring scales.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-earth-200 flex flex-wrap items-center justify-between gap-3 text-xs text-forest-800">
+                <span>Photographer: <strong>Matej Fabjan</strong></span>
+                <button
+                  type="button"
+                  id="lizard-quiz-jump"
+                  class="px-3.5 py-2 rounded-xl bg-forest-100 hover:bg-forest-200 text-forest-900 font-semibold cursor-pointer transition-colors"
+                >
+                  Check Related Board Answers ↑
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div id="species-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </section>
+
+      <!-- 03 / Interactive Game ("Ecosystem Guardian") -->
+      <section id="game" class="rounded-3xl bg-[#12241b] text-[#f3f7f4] border border-[#56C02B]/35 shadow-xl p-5 sm:p-8 lg:p-10 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#56C02B]/20 text-[#9ed988] border border-[#56C02B]/40">
+              03 / Act • Final Consequence Mini-Game
+            </span>
+            <h2 id="game-title" class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+              Ecosystem Guardian: Life on Land (UN SDG 15)
+            </h2>
+            <p id="game-subtitle" class="text-sm sm:text-base text-emerald-100/85 mt-1 max-w-2xl">
+              Protect, restore, and sustain terrestrial habitats through 2030. Plant native forests, deploy eco-rangers, restore wetlands, and build wildlife corridors.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap">
+            <button id="btn-guide" type="button" class="game-btn bg-[#234735] hover:bg-[#2d5943] text-emerald-100 border border-emerald-400/30 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer" title="SDG 15 Field Guide">
+              📖 Guide
+            </button>
+            <button id="btn-mute" type="button" class="game-btn bg-[#234735] hover:bg-[#2d5943] text-emerald-100 border border-emerald-400/30 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer" title="Toggle Sound Effects">
+              🔊
+            </button>
+            <button id="game-reset-btn" type="button" class="game-btn bg-[#56C02B] hover:bg-[#63d434] text-[#091a0f] font-extrabold rounded-xl px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+              Restart
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry Bar -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#142a1f]/95 border border-[#56C02B]/30 rounded-2xl px-3 py-2.5 sm:px-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-[#56C02B] flex flex-col items-center justify-center text-white font-extrabold shrink-0">
+                <span class="text-xs leading-none">15</span>
+                <span class="text-[7px] uppercase tracking-wider leading-tight mt-0.5">LAND</span>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white leading-tight">Life on Land Telemetry</div>
+                <div class="text-[11px] text-[#9ed988]">UN Agenda 2030 Restoration</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+              <div class="bg-[#0e1f17] border border-emerald-500/30 rounded-xl px-2.5 py-1.5 flex items-center gap-2" title="Eco-Energy regenerates from healthy forests and wetlands">
+                <span class="text-base">⚡</span>
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-300/80 font-semibold">Eco-Energy</div>
+                  <div class="text-xs sm:text-sm font-bold text-white"><span id="stat-energy">65</span> <span class="text-[11px] text-[#56C02B]" id="stat-regen">(+3.0/s)</span></div>
+                </div>
+              </div>
+
+              <div class="bg-[#0e1f17] border border-amber-500/30 rounded-xl px-2.5 py-1.5 flex items-center gap-2" title="Biodiversity Score earned from native species and connected habitats">
+                <span class="text-base">🦊</span>
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-amber-300/80 font-semibold">Biodiversity</div>
+                  <div class="text-xs sm:text-sm font-bold text-amber-300" id="stat-score">0</div>
+                </div>
+              </div>
+
+              <div class="bg-[#0e1f17] border border-sky-500/30 rounded-xl px-2.5 py-1.5 flex items-center gap-2" title="Restore and protect the ecosystem through 2030">
+                <span class="text-base">📅</span>
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-sky-300/80 font-semibold">Target Year</div>
+                  <div class="text-xs sm:text-sm font-bold text-sky-300"><span id="stat-year">2025</span> <span class="text-slate-400 font-normal">/ 2030</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ecosystem Health vs Land Degradation Progress Bar -->
+          <div class="bg-[#142a1f]/95 border border-white/10 rounded-xl px-3 py-2 flex items-center gap-3">
+            <span class="text-xs font-semibold text-[#56C02B] whitespace-nowrap">🌿 Health: <span id="health-pct">52%</span></span>
+            <div class="flex-1 h-3 bg-[#2c1a14] rounded-full overflow-hidden border border-white/10">
+              <div id="health-bar" class="h-full bg-gradient-to-r from-[#3F7E44] to-[#56C02B] transition-all duration-300 rounded-full" style="width: 52%;"></div>
+            </div>
+            <span class="text-xs font-semibold text-orange-400 whitespace-nowrap">🏜️ Degradation: <span id="degrade-pct">24%</span></span>
+          </div>
+        </div>
+
+        <!-- Canvas Viewport with Overlays -->
+        <div id="canvas-wrapper">
+          <canvas id="gameCanvas"></canvas>
+
+          <!-- Live SDG 15 Fact Ticker Banner -->
+          <div id="fact-banner" class="absolute top-2.5 left-1/2 -translate-x-1/2 bg-[#0d1f16]/90 backdrop-blur-md border border-[#56C02B]/40 text-emerald-100 text-[11px] sm:text-xs px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none max-w-[92%] truncate text-center transition-opacity duration-500">
+            🌍 <strong class="text-[#56C02B]">SDG 15.2:</strong> Forests cover 31% of Earth's land surface and house over 80% of terrestrial species.
+          </div>
+
+          <!-- Start Overlay Screen -->
+          <div id="screen-start" class="modal-backdrop absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 text-center z-20">
+            <div class="max-w-lg bg-[#142a1f] border-2 border-[#56C02B] rounded-3xl p-5 sm:p-7 shadow-2xl">
+              <div class="inline-flex items-center gap-2 bg-[#56C02B] text-[#091a0f] font-extrabold text-xs uppercase tracking-widest px-3.5 py-1 rounded-full mb-3 pulse-badge">
+                UN Sustainable Development Goal 15
+              </div>
+              <h3 class="text-xl sm:text-3xl font-extrabold text-white mb-2">Ecosystem Guardian</h3>
+              <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed mb-4">
+                Protect, restore, and promote sustainable use of terrestrial ecosystems. Halt deforestation, combat desertification, and revive endangered wildlife before <strong class="text-[#56C02B]">2030</strong>!
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 text-left text-[11px] sm:text-xs bg-[#0d1d15] p-3 rounded-2xl border border-white/10 mb-5">
+                <div class="flex items-start gap-2">
+                  <span class="text-base">🌲</span>
+                  <div><strong class="text-emerald-300">Reforest:</strong> Boosts Eco-Energy &amp; stops erosion.</div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-base">🚒</span>
+                  <div><strong class="text-amber-300">Rangers:</strong> Extinguish wildfires &amp; stop loggers.</div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-base">💧</span>
+                  <div><strong class="text-sky-300">Wetlands:</strong> Heals desert soil &amp; fireproofs.</div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-base">🦌</span>
+                  <div><strong class="text-lime-300">Corridors:</strong> Connects forests for rare wildlife.</div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                <button id="btn-start-game" type="button" class="game-btn bg-[#56C02B] hover:bg-[#63d434] text-[#091a0f] font-extrabold text-sm sm:text-base px-6 py-3 rounded-2xl cursor-pointer">
+                  🌱 Start Restoration Mission
+                </button>
+                <button id="btn-open-guide-start" type="button" class="game-btn bg-[#234735] hover:bg-[#2d5943] text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-2xl border border-white/15 cursor-pointer">
+                  📖 SDG 15 Targets
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Over / Victory Modal -->
+          <div id="screen-end" class="hidden modal-backdrop absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 text-center z-30">
+            <div class="max-w-md bg-[#142a1f] border-2 border-[#56C02B] rounded-3xl p-6 sm:p-7 shadow-2xl">
+              <div id="end-icon" class="text-4xl sm:text-5xl mb-2">🏆</div>
+              <h3 id="end-title" class="text-xl sm:text-3xl font-extrabold text-white mb-2">2030 Target Achieved!</h3>
+              <p id="end-subtitle" class="text-xs sm:text-sm text-emerald-100/90 mb-5">
+                You successfully restored terrestrial biodiversity and halted land degradation.
+              </p>
+
+              <div class="grid grid-cols-3 gap-2 bg-[#0d1d15] p-3 rounded-2xl border border-white/10 mb-5">
+                <div>
+                  <div class="text-[10px] uppercase text-slate-400">Biodiversity</div>
+                  <div id="end-score" class="text-base sm:text-xl font-bold text-amber-300">0</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase text-slate-400">Forest Health</div>
+                  <div id="end-health" class="text-base sm:text-xl font-bold text-[#56C02B]">0%</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase text-slate-400">Wildlife Saved</div>
+                  <div id="end-wildlife" class="text-base sm:text-xl font-bold text-sky-300">0</div>
+                </div>
+              </div>
+
+              <button id="btn-restart" type="button" class="game-btn w-full bg-[#56C02B] hover:bg-[#63d434] text-[#091a0f] font-extrabold text-sm sm:text-base py-3 rounded-2xl cursor-pointer">
+                🔄 Play Again
+              </button>
+            </div>
+          </div>
+
+          <!-- SDG 15 Field Guide Modal -->
+          <div id="screen-guide" class="hidden modal-backdrop absolute inset-0 flex flex-col items-center justify-center p-4 z-40">
+            <div class="max-w-xl w-full bg-[#142a1f] border-2 border-[#56C02B] rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[90%] overflow-y-auto text-left">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="bg-[#56C02B] text-[#091a0f] font-extrabold px-2.5 py-1 rounded-lg text-xs sm:text-sm">SDG 15</span>
+                  <h3 class="text-base sm:text-xl font-bold text-white">UN Life on Land Field Guide</h3>
+                </div>
+                <button id="btn-close-guide" type="button" class="text-slate-300 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+              </div>
+
+              <div class="space-y-3 text-xs sm:text-sm text-emerald-100/90">
+                <div class="bg-[#0d1d15] p-3 rounded-xl border border-emerald-500/20">
+                  <strong class="text-[#56C02B] block mb-0.5">Target 15.1 &amp; 15.2 — Sustainable Forests &amp; Ecosystems</strong>
+                  Conserve and restore terrestrial and inland freshwater ecosystems. Planting <strong>Native Forest (🌲)</strong> increases passive Eco-Energy generation and shelters wildlife.
+                </div>
+                <div class="bg-[#0d1d15] p-3 rounded-xl border border-sky-500/20">
+                  <strong class="text-sky-300 block mb-0.5">Target 15.3 — Combat Desertification</strong>
+                  Restore degraded land and soil affected by drought and erosion. Use <strong>Wetland Oasis (💧)</strong> to convert barren desert back into fertile soil and protect neighboring tiles from wildfires.
+                </div>
+                <div class="bg-[#0d1d15] p-3 rounded-xl border border-amber-500/20">
+                  <strong class="text-amber-300 block mb-0.5">Target 15.5 &amp; 15.7 — Halt Biodiversity Loss &amp; Poaching</strong>
+                  Protect threatened species and stop illegal logging or invasive weeds. Deploy <strong>Eco-Ranger (🚒)</strong> to clear threats, and build <strong>Bio-Corridor (🦌)</strong> between forests to attract rare wildlife!
+                </div>
+              </div>
+
+              <button id="btn-close-guide-bottom" type="button" class="game-btn mt-4 w-full bg-[#56C02B] text-[#091a0f] font-extrabold py-2.5 rounded-xl cursor-pointer">
+                Back to Ecosystem
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Toolbar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3" id="toolbar">
+          <button type="button" class="tool-card active rounded-2xl p-2.5 sm:p-3 text-left flex items-center gap-2.5 cursor-pointer" data-tool="plant" data-cost="15">
+            <div class="w-10 h-10 rounded-xl bg-emerald-900/90 border border-[#56C02B]/50 flex items-center justify-center text-xl shrink-0">🌲</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-white truncate">Native Forest</span>
+                <span class="text-[10px] bg-black/40 px-1.5 py-0.5 rounded text-slate-300 hidden sm:inline">[1]</span>
+              </div>
+              <div class="text-[11px] text-[#56C02B] font-semibold">⚡ <span class="tool-cost-val">15</span> Energy</div>
+              <div class="text-[10px] text-emerald-200/70 truncate">Restores soil &amp; +regen</div>
+            </div>
+          </button>
+
+          <button type="button" class="tool-card rounded-2xl p-2.5 sm:p-3 text-left flex items-center gap-2.5 cursor-pointer" data-tool="ranger" data-cost="20">
+            <div class="w-10 h-10 rounded-xl bg-amber-900/80 border border-amber-400/50 flex items-center justify-center text-xl shrink-0">🚒</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-white truncate">Eco-Ranger</span>
+                <span class="text-[10px] bg-black/40 px-1.5 py-0.5 rounded text-slate-300 hidden sm:inline">[2]</span>
+              </div>
+              <div class="text-[11px] text-amber-300 font-semibold">⚡ <span class="tool-cost-val">20</span> Energy</div>
+              <div class="text-[10px] text-emerald-200/70 truncate">Stops fire, loggers &amp; pests</div>
+            </div>
+          </button>
+
+          <button type="button" class="tool-card rounded-2xl p-2.5 sm:p-3 text-left flex items-center gap-2.5 cursor-pointer" data-tool="water" data-cost="25">
+            <div class="w-10 h-10 rounded-xl bg-sky-900/80 border border-sky-400/50 flex items-center justify-center text-xl shrink-0">💧</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-white truncate">Wetland Oasis</span>
+                <span class="text-[10px] bg-black/40 px-1.5 py-0.5 rounded text-slate-300 hidden sm:inline">[3]</span>
+              </div>
+              <div class="text-[11px] text-sky-300 font-semibold">⚡ <span class="tool-cost-val">25</span> Energy</div>
+              <div class="text-[10px] text-emerald-200/70 truncate">Cures desert &amp; fireproofs</div>
+            </div>
+          </button>
+
+          <button type="button" class="tool-card rounded-2xl p-2.5 sm:p-3 text-left flex items-center gap-2.5 cursor-pointer" data-tool="corridor" data-cost="30">
+            <div class="w-10 h-10 rounded-xl bg-lime-900/80 border border-lime-400/50 flex items-center justify-center text-xl shrink-0">🦌</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-white truncate">Bio-Corridor</span>
+                <span class="text-[10px] bg-black/40 px-1.5 py-0.5 rounded text-slate-300 hidden sm:inline">[4]</span>
+              </div>
+              <div class="text-[11px] text-lime-300 font-semibold">⚡ <span class="tool-cost-val">30</span> Energy</div>
+              <div class="text-[10px] text-emerald-200/70 truncate">Spawns rare fauna (+pts)</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Three Everyday Prevention Actions -->
+        <div class="rounded-2xl bg-[#142a1f]/90 border border-white/10 p-5 space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-white">Three ways we help prevent harm today</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="rounded-xl bg-[#0d1d15] border border-white/10 p-4 space-y-1">
+              <span class="text-xs font-extrabold text-[#56C02B]">01</span>
+              <h4 class="font-bold text-white">Recycle Waste</h4>
+              <p class="text-emerald-100/80">Recycle our waste so materials stay in circulation instead of harming habitats.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1d15] border border-white/10 p-4 space-y-1">
+              <span class="text-xs font-extrabold text-[#56C02B]">02</span>
+              <h4 class="font-bold text-white">Keep Nature Trash-Free</h4>
+              <p class="text-emerald-100/80">Never throw trash into nature where animals can ingest or get trapped in it.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1d15] border border-white/10 p-4 space-y-1">
+              <span class="text-xs font-extrabold text-[#56C02B]">03</span>
+              <h4 class="font-bold text-white">Protect Endangered Animals</h4>
+              <p class="text-emerald-100/80">Do not hunt endangered animals and support protected environments.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / Our Journey & Reflection Quote -->
+      <section id="journey" class="space-y-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-700">04 / Create</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-forest-950 mt-1">
+            Our <span class="text-forest-600">journey.</span>
+          </h2>
+          <p class="text-forest-800/80 mt-2 text-sm sm:text-base">
+            How we explored UN SDG 15, organized our board ideas on threats to animals, built the interactive game, and published on GitHub Pages.
+          </p>
+        </div>
+
+        <div id="journey-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Quote Block -->
+        <div id="quote" class="rounded-3xl bg-forest-900 text-white p-8 sm:p-10 text-center space-y-3">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amberCard-300">
+            Final Consequence • Reflection
+          </span>
+          <blockquote id="quote-text" class="text-lg sm:text-2xl font-semibold leading-relaxed text-white max-w-3xl mx-auto">
+            “A nation that destroys its soil destroys itself. Forests are the lungs of our land, purifying the air and giving fresh strength to our people.”
+          </blockquote>
+          <p id="quote-author" class="text-sm font-medium text-forest-200">
+            — Franklin D. Roosevelt
+          </p>
+        </div>
+      </section>
+
+      <!-- 05 / Two Authors & Videos -->
+      <section id="team" class="space-y-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-700">05 / Connect</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-forest-950 mt-1">
+            Meet the <span class="text-forest-600">creators.</span>
+          </h2>
+          <p class="text-forest-800/80 mt-2 text-sm sm:text-base">
+            Created by two authors—edit names, roles, bios, videos, or photos anytime inside <code class="px-1.5 py-0.5 rounded bg-earth-200/70 text-forest-900 text-xs">SITE_CONFIG.authors</code>.
+          </p>
+        </div>
+
+        <div id="authors-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-950 text-forest-200 py-8 px-4 sm:px-6 lg:px-8 border-t border-forest-800">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <strong id="footer-brand" class="text-white">COIL / SDG 15 LAB</strong>
+        <p id="footer-left" class="text-forest-300 mt-0.5">
+          SDG 15 — Life on Land: Threat to Animals • Single-File GitHub Pages Template
+        </p>
+      </div>
+      <p id="footer-right" class="text-forest-300">
+        Made by Dominik Baloh &amp; Matej Fabjan · <a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">UN SDG 15 ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Full-View Lightbox Modal (Shared by Lizard Photo & Wildlife Gallery) -->
+  <div id="lizard-lightbox" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Full view wildlife photograph">
+    <div class="max-w-2xl w-full rounded-3xl bg-forest-950 border border-forest-700 p-4 sm:p-6 text-white shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h3 id="lightbox-title" class="text-base sm:text-lg font-bold">Green Lizard — Field Observation</h3>
+          <p id="lightbox-subtitle" class="text-xs text-forest-200">Photo by <strong>Matej Fabjan</strong> • <code>20230311_144617(1).jpg</code></p>
+        </div>
+        <button
+          type="button"
+          id="lizard-lightbox-close"
+          aria-label="Close full view"
+          class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="w-full max-h-[70vh] flex items-center justify-center rounded-2xl bg-[#102117] p-3 overflow-auto">
+        <img
+          id="lightbox-img"
+          src="20230311_144617(1).jpg"
+          alt="Green lizard in grass photographed by Matej Fabjan"
+          class="w-auto max-w-full h-auto max-h-[65vh] object-contain rounded-xl block"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CENTRAL EDITABLE CONFIGURATION & APPLICATION SCRIPT
+       Edit `SITE_CONFIG` below to easily customize all text, authors,
+       videos, species cards, quote, and game settings for GitHub Pages.
+       ===================================================================== -->
+  <script>
+    const SITE_CONFIG = {
+      brand: {
+        badge: "15",
+        headerTitle: "COIL / SDG 15 LAB",
+        heroTag: "COIL PROJECT 2026 • UN SDG 15",
+        sdgNumber: "SDG 15",
+        sdgLabel: "Life on Land • Threat to Animals",
+        heroTitleLine1: "Protect life on land.",
+        heroTitleAccent: "Shape the final consequence.",
+        heroSubtitle:
+          "How do pollution, hunting, habitat loss, and climate change threaten animals on land—and how can protected spaces, everyday prevention, and restoration change the outcome?",
+        calloutTitle: "Helping Animals & Protecting Habitats",
+        calloutText:
+          "Keeping endangered animals in protected environments, stopping pollution and hunting, and adapting to climate pressures shape the final consequence for terrestrial wildlife.",
+        challengeTitle: "Endangered animals face habitat loss, pollution, hunting, and climate stress.",
+        challengeSummary:
+          "Wild animals depend on healthy forests, clean environments, and stable seasonal rhythms. When humans pollute nature, hunt endangered species, or drive climate shifts, wildlife faces food shortages, altered habitats, and thermal stress.",
+        footerLeft: "SDG 15 — Life on Land: Threat to Animals • Single-File GitHub Pages Template",
+      },
+
+      // Interactive observation notes for the lizard photo by Matej Fabjan
+      lizardObservation: {
+        photo: "20230311_144617(1).jpg",
+        photographer: "Matej Fabjan",
+        dateLabel: "Observed: March 11, 2023",
+        hotspots: {
+          head: {
+            label: "Pin 1 • Head & Throat",
+            desc: "Subtle bluish-gray tones near the side of the head and throat alongside early-spring scales.",
+          },
+          flanks: {
+            label: "Pin 2 • Speckled Flanks & Limbs",
+            desc: "Greenish-speckled pattern along the sides and legs transitioning from early-spring coloration.",
+          },
+          habitat: {
+            label: "Pin 3 • Spring Grass Habitat",
+            desc: "Low vegetation and open ground where lizards bask in warmth and forage for insects.",
+          },
+        },
+        tabs: {
+          identification: {
+            text: "This lizard belongs to the true lizard family (Lacertidae), likely a green lizard (Lacerta viridis or Lacerta bilineata), photographed in grassy habitat by Matej Fabjan.",
+            points: [
+              "• Photo by: Matej Fabjan (20230311_144617(1).jpg)",
+              "• Traits: Speckled green-and-brown scales, long tail, and subtle bluish tint near the head/throat",
+            ],
+          },
+          climate: {
+            text: "Spotted on March 11, early-spring warmth wakes reptiles up, while climate shifts can alter seasonal timing, prey availability, and thermal stress.",
+            points: [
+              "• Board Connection: Animals feel climate change through shifting food sources, habitat changes, and thermal stress",
+              "• Seasonal Context: Early-spring coloration and basking behavior in grass",
+            ],
+          },
+          sdg15: {
+            text: "Small reptiles and ground wildlife rely on clean, trash-free vegetation and connected habitats protected under UN SDG 15.",
+            points: [
+              "• Board Connection: Prevent harm by recycling waste, keeping trash out of nature, and protecting wildlife",
+              "• Habitat Need: Undisturbed grassy edges, shrubs, and safe passage",
+            ],
+          },
+        },
+      },
+
+      // Two credited authors with embedded YouTube videos
+      authors: [
+        {
+          name: "Dominik Baloh",
+          role: "Co-Author • Wildlife Protection & Conservation",
+          bio: "Contributed ideas on helping endangered animals, preventing threats to wildlife, and building awareness around UN Sustainable Development Goal 15.",
+          initials: "DB",
+          photo: "",
+          youtubeUrl: "https://www.youtube.com/watch?v=LETcktWU4SM",
+        },
+        {
+          name: "Matej Fabjan",
+          role: "Co-Author • SDG 15 Board, Field Photo & Ecosystem Content",
+          bio: "Collaborated on the Life on Land board structure, captured the spring lizard field photograph, and contributed endangered species and prevention ideas.",
+          initials: "MF",
+          photo: "20230311_144617(1).jpg",
+          youtubeUrl: "https://youtu.be/v7EHzx4ovik",
+        },
+      ],
+
+      // Four Q&A cards derived directly from the SDG 15 board
+      qaCards: [
+        {
+          theme: "amber",
+          badge: "Question 01 • Protection",
+          question: "How can we help endangered animals?",
+          answer:
+            "We keep them in a protected environment, where we can prevent their extinction.",
+          points: [
+            "Safeguarded habitats help shield vulnerable species",
+            "Supports long-term survival and recovery",
+          ],
+        },
+        {
+          theme: "sky",
+          badge: "Question 02 • Human Impact",
+          question: "How does a human harm animals?",
+          answer:
+            "By polluting the environment and hunting endangered animals.",
+          points: [
+            "Pollution degrades habitats, soil, and water",
+            "Hunting endangered animals directly threatens populations",
+          ],
+        },
+        {
+          theme: "amber",
+          badge: "Question 03 • Climate Change",
+          question: "How do animals feel changes in the climate?",
+          answer:
+            "Animals feel changes in the climate through loss of food sources, changes in their habitats, disruption of biological rhythms, and direct thermal stress.",
+          points: [
+            "Loss of food sources & shifting habitats",
+            "Disruption of biological rhythms & direct thermal stress",
+          ],
+        },
+        {
+          theme: "sky",
+          badge: "Question 04 • Prevention",
+          question: "How do we prevent this?",
+          answer:
+            "By recycling our waste, not throwing trash into nature, and not hunting endangered animals.",
+          points: [
+            "Recycle waste and keep trash out of nature",
+            "Do not hunt endangered animals",
+          ],
+        },
+      ],
+
+      // Real wildlife & nature photo gallery connected to UN SDG 15
+      species: [
+        {
+          photo: "20250901_191227.jpg",
+          name: "European Praying Mantis",
+          icon: "🦗",
+          status: "Meadow & Garden Predator",
+          habitat: "Warm meadows, shrubs & sunny edges",
+          note: "An ambush predator that helps naturally balance insect populations; sensitive to pesticides and habitat loss.",
+        },
+        {
+          photo: "20250501_122302.jpg",
+          name: "Black-Headed Cardinal Beetle",
+          icon: "🪲",
+          status: "Woodland Beetle",
+          habitat: "Deciduous forests & decaying wood",
+          note: "Larvae develop beneath tree bark, making healthy forests and natural deadwood essential for survival.",
+        },
+        {
+          photo: "20250501_121736.jpg",
+          name: "Wild Snake",
+          icon: "🐍",
+          status: "Reptile Indicator Species",
+          habitat: "Rocky trails, watersides & sunny clearings",
+          note: "Relies on clean land, healthy food webs, and undisturbed basking areas; vulnerable to habitat fragmentation.",
+        },
+        {
+          photo: "20250421_153333.jpg",
+          name: "Meadow Cat",
+          icon: "🐱",
+          status: "Companion Animal & Land Neighbor",
+          habitat: "Grasslands, yards & human-wildlife edges",
+          note: "Shows how closely human communities share land with nature and why responsible care protects local wildlife.",
+        },
+        {
+          photo: "20250404_184703.jpg",
+          name: "Honey Bee on Dandelion",
+          icon: "🐝",
+          status: "Essential Pollinator",
+          habitat: "Wildflower meadows & blooming grasslands",
+          note: "Pollinates wildflowers and crops across terrestrial ecosystems; threatened by pesticides, pollution, and climate shifts.",
+        },
+        {
+          photo: "20220828_130125.jpg",
+          name: "Hummingbird Hawk-Moth",
+          icon: "🦋",
+          status: "Migratory Day-Flying Moth",
+          habitat: "Flower-rich meadows, gardens & sunny slopes",
+          note: "Hovers in mid-air to drink nectar and pollinate flowers; depends on chemical-free blooming habitats.",
+        },
+        {
+          photo: "20220622_094336.jpg",
+          name: "European Tree Frog",
+          icon: "🐸",
+          status: "Sensitive Amphibian",
+          habitat: "Moist foliage, shrubs & clean wetlands",
+          note: "Permeable skin makes amphibians highly sensitive to water pollution, habitat loss, and climate stress.",
+        },
+        {
+          photo: "20220617_103934.jpg",
+          name: "Meadow Leaf Beetle",
+          icon: "🐞",
+          status: "Foliage & Meadow Insect",
+          habitat: "Green stems, meadows & woodland margins",
+          note: "Part of the rich insect biodiversity that sustains birds, reptiles, and healthy terrestrial food webs.",
+        },
+      ],
+
+      // Four journey steps
+      journeySteps: [
+        {
+          step: "01",
+          title: "Research",
+          description: "We chose UN SDG 15 and mapped threats to animals and ecosystems.",
+        },
+        {
+          step: "02",
+          title: "Structure",
+          description: "We organized our Q&As, threatened species, and final consequence ideas.",
+        },
+        {
+          step: "03",
+          title: "Build",
+          description: "We created the interactive Ecosystem Guardian game and author videos.",
+        },
+        {
+          step: "04",
+          title: "Share",
+          description: "We prepared a clean single-file site ready to publish on GitHub Pages.",
+        },
+      ],
+
+      // Quote from the board
+      quote: {
+        text: "A nation that destroys its soil destroys itself. Forests are the lungs of our land, purifying the air and giving fresh strength to our people.",
+        author: "Franklin D. Roosevelt",
+      },
+
+      // Editable settings for the embedded Ecosystem Guardian game
+      game: {
+        title: "Ecosystem Guardian: Life on Land (UN SDG 15)",
+        subtitle:
+          "Protect, restore, and sustain terrestrial habitats through 2030. Plant native forests, deploy eco-rangers, restore wetlands, and build wildlife corridors.",
+        startYear: 2025,
+        targetYear: 2030,
+        secondsPerYear: 11,
+        initialEnergy: 65,
+        maxEnergy: 120,
+        toolCosts: {
+          plant: 15,
+          ranger: 20,
+          water: 25,
+          corridor: 30,
+        },
+        facts: [
+          "SDG 15.1: By 2030, ensure the conservation and sustainable use of terrestrial and inland freshwater ecosystems.",
+          "SDG 15.2: Forests cover 31% of Earth's land surface and house over 80% of terrestrial species.",
+          "SDG 15.3: Every year, millions of hectares of fertile land are threatened by drought, erosion, and desertification.",
+          "SDG 15.5: Urgent action is needed to reduce habitat degradation, pollution, and biodiversity loss.",
+          "SDG 15.7: Wildlife corridors reconnect fragmented habitats, helping species survive and move safely.",
+          "SDG 15.9: Healthy wetlands support biodiversity, filter water, and buffer against wildfires.",
+        ],
+      },
+    };
+
+    function setTextById(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function getYouTubeId(url) {
+      if (!url || typeof url !== "string") return "";
+      const match = url.match(
+        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+      );
+      return match ? match[1] : "";
+    }
+
+    // Shared helper to open any photo (lizard or gallery) in the full-view lightbox modal
+    function openPhotoLightbox({ title, subtitleHtml, src, alt }) {
+      const lightbox = document.getElementById("lizard-lightbox");
+      const titleEl = document.getElementById("lightbox-title");
+      const subtitleEl = document.getElementById("lightbox-subtitle");
+      const imgEl = document.getElementById("lightbox-img");
+
+      if (!lightbox || !imgEl) return;
+      if (titleEl) titleEl.textContent = title || "Wildlife Photo";
+      if (subtitleEl) subtitleEl.innerHTML = subtitleHtml || "";
+      imgEl.src = src;
+      imgEl.alt = alt || title || "Wildlife photograph";
+      lightbox.classList.remove("hidden");
+    }
+
+    function setupLizardInteractivity() {
+      const tabButtons = document.querySelectorAll(".lizard-tab-btn");
+      const tabText = document.getElementById("lizard-tab-text");
+      const tabPoints = document.getElementById("lizard-tab-points");
+      const jumpBtn = document.getElementById("lizard-quiz-jump");
+      const tabsData = SITE_CONFIG.lizardObservation?.tabs || {};
+      const hotspotsData = SITE_CONFIG.lizardObservation?.hotspots || {};
+
+      const stage = document.getElementById("lizard-photo-stage");
+      const zoomBtn = document.getElementById("lizard-zoom-btn");
+      const hotspotButtons = document.querySelectorAll(".lizard-hotspot");
+      const hotspotBadge = document.getElementById("lizard-hotspot-badge");
+      const hotspotDesc = document.getElementById("lizard-hotspot-desc");
+      const lightbox = document.getElementById("lizard-lightbox");
+      const lightboxOpen = document.getElementById("lizard-lightbox-open");
+      const lightboxClose = document.getElementById("lizard-lightbox-close");
+
+      let zoomLevel = 1;
+
+      function activateTab(key) {
+        const info = tabsData[key];
+        if (!info) return;
+
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.lizardTab === key;
+          btn.setAttribute("aria-selected", String(isActive));
+          if (isActive) {
+            btn.className =
+              "lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-700 text-white cursor-pointer transition-colors";
+          } else {
+            btn.className =
+              "lizard-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-earth-100 text-forest-900 hover:bg-earth-200 cursor-pointer transition-colors";
+          }
+        });
+
+        if (tabText) tabText.textContent = info.text;
+        if (tabPoints) {
+          tabPoints.innerHTML = (info.points || [])
+            .map((pt) => `<li>${pt}</li>`)
+            .join("");
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.lizardTab));
+      });
+
+      hotspotButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.hotspot;
+          const info = hotspotsData[key];
+          if (!info) return;
+
+          hotspotButtons.forEach((hb) => hb.classList.remove("ring-4", "ring-white"));
+          btn.classList.add("ring-4", "ring-white");
+
+          if (hotspotBadge) hotspotBadge.textContent = `${info.label}:`;
+          if (hotspotDesc) hotspotDesc.textContent = ` ${info.desc}`;
+        });
+      });
+
+      if (zoomBtn && stage) {
+        zoomBtn.addEventListener("click", () => {
+          zoomLevel = zoomLevel === 1 ? 1.35 : zoomLevel === 1.35 ? 1.7 : 1;
+          stage.style.transform = `scale(${zoomLevel})`;
+          zoomBtn.textContent = `🔍 Zoom: ${zoomLevel}x`;
+        });
+      }
+
+      if (lightbox && lightboxOpen) {
+        lightboxOpen.addEventListener("click", () => {
+          openPhotoLightbox({
+            title: "Green Lizard — Field Observation",
+            subtitleHtml: `Photo by <strong>${SITE_CONFIG.lizardObservation.photographer}</strong> • <code>${SITE_CONFIG.lizardObservation.photo}</code>`,
+            src: SITE_CONFIG.lizardObservation.photo,
+            alt: "Green lizard in grass photographed by Matej Fabjan",
+          });
+        });
+      }
+
+      if (lightbox && lightboxClose) {
+        lightboxClose.addEventListener("click", () => {
+          lightbox.classList.add("hidden");
+        });
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) lightbox.classList.add("hidden");
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !lightbox.classList.contains("hidden")) {
+            lightbox.classList.add("hidden");
+          }
+        });
+      }
+
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", () => {
+          const problemEl = document.getElementById("problem");
+          if (problemEl) problemEl.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    }
+
+    function renderStaticContent() {
+      const { brand, qaCards, species, journeySteps, quote, authors, game } = SITE_CONFIG;
+
+      setTextById("header-badge", brand.badge);
+      setTextById("header-brand", brand.headerTitle);
+      setTextById("hero-tag", brand.heroTag);
+      setTextById("hero-sdg-num", brand.sdgNumber);
+      setTextById("hero-sdg-label", brand.sdgLabel);
+      setTextById("hero-callout-title", brand.calloutTitle);
+      setTextById("hero-callout-text", brand.calloutText);
+      setTextById("challenge-title", brand.challengeTitle);
+      setTextById("challenge-summary", brand.challengeSummary);
+      setTextById("footer-brand", brand.headerTitle);
+      setTextById("footer-left", brand.footerLeft);
+
+      const heroTitleEl = document.getElementById("hero-title");
+      if (heroTitleEl) {
+        heroTitleEl.innerHTML = `${brand.heroTitleLine1}<br /><span class="text-forest-300">${brand.heroTitleAccent}</span>`;
+      }
+      setTextById("hero-subtitle", brand.heroSubtitle);
+
+      const namesShort = (authors || []).map((a) => a.name).join(" & ");
+      setTextById("hero-authors-short", namesShort || "Dominik Baloh & Matej Fabjan");
+
+      const footerRightEl = document.getElementById("footer-right");
+      if (footerRightEl) {
+        footerRightEl.innerHTML = `Made by ${namesShort || "Dominik Baloh & Matej Fabjan"} · <a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">UN SDG 15 ↗</a>`;
+      }
+
+      setTextById("game-title", game.title);
+      setTextById("game-subtitle", game.subtitle);
+
+      // Render Q&A Cards
+      const qaGrid = document.getElementById("qa-grid");
+      if (qaGrid) {
+        qaGrid.innerHTML = qaCards
+          .map((card) => {
+            const isAmber = card.theme === "amber";
+            const cardBg = isAmber
+              ? "bg-amberCard-50 border-amberCard-200"
+              : "bg-skyCard-50 border-skyCard-200";
+            const badgeBg = isAmber
+              ? "bg-amberCard-200/80 text-forest-950"
+              : "bg-skyCard-200/80 text-forest-950";
+            const bulletColor = isAmber ? "text-earth-700" : "text-forest-700";
+
+            return `
+              <article class="rounded-2xl ${cardBg} border p-6 shadow-sm flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${badgeBg}">
+                    ${card.badge}
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-bold text-forest-950 leading-snug">
+                    ${card.question}
+                  </h3>
+                  <p class="text-sm sm:text-base text-forest-900/90 leading-relaxed">
+                    ${card.answer}
+                  </p>
+                </div>
+                <ul class="space-y-1.5 pt-3 border-t border-black/10 text-xs sm:text-sm text-forest-900/85">
+                  ${card.points
+                    .map(
+                      (pt) => `<li class="flex items-start gap-2"><span class="${bulletColor} font-bold">•</span><span>${pt}</span></li>`
+                    )
+                    .join("")}
+                </ul>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // Render Species Spotlight Gallery Cards
+      const speciesGrid = document.getElementById("species-grid");
+      if (speciesGrid) {
+        speciesGrid.innerHTML = species
+          .map((sp, idx) => {
+            const mediaHtml = sp.photo
+              ? `<button
+                   type="button"
+                   data-species-idx="${idx}"
+                   aria-label="View full photo of ${sp.name}"
+                   class="species-photo-trigger h-48 w-full rounded-xl overflow-hidden bg-forest-950/10 mb-3 relative group cursor-pointer block text-left focus:outline-none focus:ring-2 focus:ring-forest-500"
+                 >
+                   <img
+                     src="${sp.photo}"
+                     alt="${sp.name}"
+                     loading="lazy"
+                     class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                   />
+                   <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-forest-100/90 text-forest-900">
+                     <span class="text-4xl mb-1">${sp.icon}</span>
+                     <code class="text-[11px] font-semibold break-all text-forest-800">${sp.photo}</code>
+                   </div>
+                   <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-forest-950/75 text-white text-[11px] font-semibold opacity-90 group-hover:opacity-100 transition-opacity">
+                     ⛶ View
+                   </span>
+                 </button>`
+              : `<div class="w-12 h-12 rounded-2xl bg-forest-100 text-2xl flex items-center justify-center mb-3">${sp.icon}</div>`;
+
+            return `
+              <article class="rounded-2xl bg-white border border-earth-200 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                <div>
+                  ${mediaHtml}
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-forest-700">${sp.status}</span>
+                  <h3 class="text-lg font-bold text-forest-950 mt-0.5">${sp.name}</h3>
+                  <p class="text-xs font-medium text-earth-700 mt-1">Habitat: ${sp.habitat}</p>
+                  <p class="text-xs sm:text-sm text-forest-900/80 mt-2 leading-relaxed">${sp.note}</p>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Wire each species photo card to the shared full-view lightbox
+        speciesGrid.querySelectorAll(".species-photo-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.speciesIdx);
+            const sp = species[idx];
+            if (!sp || !sp.photo) return;
+            openPhotoLightbox({
+              title: `${sp.icon} ${sp.name}`,
+              subtitleHtml: `${sp.status} • <code>${sp.photo}</code>`,
+              src: sp.photo,
+              alt: `${sp.name} — ${sp.habitat}`,
+            });
+          });
+        });
+      }
+
+      // Render Journey Timeline
+      const journeyGrid = document.getElementById("journey-grid");
+      if (journeyGrid) {
+        journeyGrid.innerHTML = journeySteps
+          .map(
+            (item) => `
+              <article class="rounded-2xl bg-white border border-earth-200 p-5 space-y-2">
+                <span class="text-xs font-extrabold tracking-widest text-forest-600">${item.step}</span>
+                <h3 class="text-lg font-bold text-forest-950">${item.title}</h3>
+                <p class="text-sm text-forest-900/80 leading-relaxed">${item.description}</p>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      // Render Quote
+      setTextById("quote-text", `“${quote.text}”`);
+      setTextById("quote-author", `— ${quote.author}`);
+
+      // Render Authors & Embedded Videos
+      const authorsGrid = document.getElementById("authors-grid");
+      if (authorsGrid) {
+        authorsGrid.innerHTML = authors
+          .map((author, idx) => {
+            const avatarHtml = author.photo
+              ? `<img src="${author.photo}" alt="${author.name}" class="w-12 h-12 rounded-2xl object-cover object-top shrink-0 border border-earth-200" />`
+              : `<div class="w-12 h-12 rounded-2xl ${
+                  idx === 0 ? "bg-forest-700 text-white" : "bg-earth-700 text-white"
+                } font-extrabold text-base flex items-center justify-center shrink-0">${author.initials}</div>`;
+
+            const videoId = getYouTubeId(author.youtubeUrl);
+            const videoHtml = videoId
+              ? `<div class="space-y-1.5">
+                   <div class="aspect-video w-full rounded-xl overflow-hidden bg-forest-950 border border-earth-200">
+                     <iframe
+                       class="w-full h-full"
+                       src="https://www.youtube.com/embed/${videoId}"
+                       title="${author.name} video"
+                       loading="lazy"
+                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                       allowfullscreen
+                     ></iframe>
+                   </div>
+                   <a href="${author.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-forest-700 hover:underline">
+                     Watch on YouTube ↗
+                   </a>
+                 </div>`
+              : `<div class="rounded-xl bg-earth-100/80 border border-dashed border-earth-300 px-4 py-3 text-xs text-forest-800">
+                   Add a YouTube link in <code>SITE_CONFIG.authors[${idx}].youtubeUrl</code> to embed a video.
+                 </div>`;
+
+            return `
+              <article class="rounded-2xl bg-white border border-earth-200 p-6 flex flex-col justify-between space-y-4 shadow-sm">
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3.5">
+                    ${avatarHtml}
+                    <div>
+                      <h3 class="text-lg font-bold text-forest-950">${author.name}</h3>
+                      <p class="text-xs font-semibold text-forest-700">${author.role}</p>
+                    </div>
+                  </div>
+                  <p class="text-sm text-forest-900/85 leading-relaxed">${author.bio}</p>
+                </div>
+                ${videoHtml}
+              </article>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener("click", () => {
+        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!expanded));
+        mobileNav.classList.toggle("hidden");
+      });
+      mobileNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.add("hidden");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // =====================================================================
+    // ECOSYSTEM GUARDIAN GAME ENGINE (UN SDG 15)
+    // =====================================================================
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type, duration, vol = 0.12, slideTo = null) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + duration);
+          }
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {
+          // Ignore audio context errors
+        }
+      }
+
+      playPlant() {
+        this.playTone(320, "sine", 0.18, 0.14, 540);
+        setTimeout(() => this.playTone(480, "triangle", 0.22, 0.1, 680), 60);
+      }
+
+      playWater() {
+        this.playTone(420, "sine", 0.25, 0.14, 260);
+        setTimeout(() => this.playTone(580, "sine", 0.2, 0.1, 740), 90);
+      }
+
+      playRanger() {
+        this.playTone(220, "triangle", 0.15, 0.16, 440);
+        setTimeout(() => this.playTone(330, "triangle", 0.2, 0.14, 550), 80);
+      }
+
+      playWildlife() {
+        this.playTone(523.25, "sine", 0.14, 0.12);
+        setTimeout(() => this.playTone(659.25, "sine", 0.14, 0.12), 90);
+        setTimeout(() => this.playTone(783.99, "sine", 0.25, 0.14), 180);
+      }
+
+      playAlert() {
+        this.playTone(170, "sawtooth", 0.22, 0.08, 120);
+      }
+
+      playError() {
+        this.playTone(140, "square", 0.12, 0.07, 110);
+      }
+    }
+
+    const sfx = new SoundFX();
+    const TILE_TYPES = {
+      GRASS: "grass",
+      FOREST: "forest",
+      WETLAND: "wetland",
+      CORRIDOR: "corridor",
+      DESERT: "desert",
+      FIRE: "fire",
+      LOGGERS: "loggers",
+      INVASIVE: "invasive",
+    };
+
+    const WILDLIFE_SPECIES = [
+      { emoji: "🦊", name: "Red Fox", points: 25 },
+      { emoji: "🦌", name: "Forest Deer", points: 35 },
+      { emoji: "🦉", name: "Barn Owl", points: 30 },
+      { emoji: "🐝", name: "Pollinator Bee", points: 20 },
+      { emoji: "🦔", name: "Hedgehog", points: 20 },
+      { emoji: "🐺", name: "Gray Wolf", points: 45 },
+    ];
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const GRID_COLS = 8;
+    const GRID_ROWS = 5;
+
+    function getToolsConfig() {
+      const c = SITE_CONFIG.game.toolCosts;
+      return {
+        plant: { cost: c.plant, name: "Native Forest" },
+        ranger: { cost: c.ranger, name: "Eco-Ranger" },
+        water: { cost: c.water, name: "Wetland Oasis" },
+        corridor: { cost: c.corridor, name: "Bio-Corridor" },
+      };
+    }
+
+    const state = {
+      running: false,
+      paused: false,
+      gameOver: false,
+      energy: SITE_CONFIG.game.initialEnergy,
+      maxEnergy: SITE_CONFIG.game.maxEnergy,
+      regenRate: 3.0,
+      score: 0,
+      year: SITE_CONFIG.game.startYear,
+      yearProgress: 0,
+      selectedTool: "plant",
+      hoverTile: null,
+      grid: [],
+      wildlife: [],
+      particles: [],
+      floatingTexts: [],
+      threatTimer: 0,
+      factIndex: 0,
+      factTimer: 0,
+      wildlifeSavedCount: 0,
+      lastTime: 0,
+    };
+
+    function syncToolCostsToDom() {
+      const tools = getToolsConfig();
+      document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
+        const key = card.dataset.tool;
+        if (tools[key]) {
+          card.dataset.cost = String(tools[key].cost);
+          const costSpan = card.querySelector(".tool-cost-val");
+          if (costSpan) costSpan.textContent = String(tools[key].cost);
+        }
+      });
+    }
+
+    function initGrid() {
+      state.grid = [];
+      for (let r = 0; r < GRID_ROWS; r++) {
+        const row = [];
+        for (let c = 0; c < GRID_COLS; c++) {
+          const rand = Math.random();
+          let type = TILE_TYPES.GRASS;
+          let level = 1;
+
+          if (rand < 0.24) {
+            type = TILE_TYPES.FOREST;
+            level = 2;
+          } else if (rand < 0.32) {
+            type = TILE_TYPES.WETLAND;
+          } else if (rand < 0.56) {
+            type = TILE_TYPES.DESERT;
+          } else if (rand < 0.63) {
+            type = TILE_TYPES.INVASIVE;
+          }
+
+          row.push({
+            r,
+            c,
+            type,
+            level,
+            animOffset: Math.random() * Math.PI * 2,
+            threatProgress: 0,
+            pulse: 0,
+          });
+        }
+        state.grid.push(row);
+      }
+
+      state.wildlife = [];
+      state.grid.flat().forEach((tile) => {
+        if (tile.type === TILE_TYPES.FOREST && Math.random() < 0.4) {
+          spawnWildlifeOnTile(tile, false);
+        }
+      });
+    }
+
+    function spawnWildlifeOnTile(tile, awardBonus = true) {
+      const species = WILDLIFE_SPECIES[Math.floor(Math.random() * WILDLIFE_SPECIES.length)];
+      state.wildlife.push({
+        emoji: species.emoji,
+        name: species.name,
+        c: tile.c + 0.5,
+        r: tile.r + 0.5,
+        targetC: tile.c + 0.5,
+        targetR: tile.r + 0.5,
+        hopPhase: Math.random() * Math.PI * 2,
+        moveTimer: 1 + Math.random() * 2,
+      });
+      state.wildlifeSavedCount++;
+
+      if (awardBonus) {
+        state.score += species.points;
+        sfx.playWildlife();
+        addFloatingText(tile.c + 0.5, tile.r + 0.3, `+${species.points} ${species.emoji} ${species.name}!`, "#fde047");
+      }
+    }
+
+    function addFloatingText(gridX, gridY, text, color = "#ffffff") {
+      state.floatingTexts.push({
+        gridX,
+        gridY,
+        text,
+        color,
+        alpha: 1.0,
+        vy: -0.55,
+      });
+    }
+
+    function spawnParticles(gridX, gridY, color, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.4 + Math.random() * 1.4;
+        state.particles.push({
+          gridX,
+          gridY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.3,
+          size: 2.5 + Math.random() * 3.5,
+          color,
+          life: 0.6 + Math.random() * 0.4,
+          maxLife: 1.0,
+        });
+      }
+    }
+
+    function getNeighbors(r, c) {
+      const dirs = [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1],
+      ];
+      const neighbors = [];
+      for (const [dr, dc] of dirs) {
+        const nr = r + dr;
+        const nc = c + dc;
+        if (nr >= 0 && nr < GRID_ROWS && nc >= 0 && nc < GRID_COLS) {
+          neighbors.push(state.grid[nr][nc]);
+        }
+      }
+      return neighbors;
+    }
+
+    function handleTileClick(r, c) {
+      if (!state.running || state.paused || state.gameOver) return;
+
+      const tile = state.grid[r][c];
+      const tool = state.selectedTool;
+      const tools = getToolsConfig();
+      const cost = tools[tool].cost;
+
+      if (state.energy < cost) {
+        sfx.playError();
+        addFloatingText(c + 0.5, r + 0.4, "Not enough Eco-Energy!", "#f87171");
+        return;
+      }
+
+      let actionSuccess = false;
+
+      if (tool === "plant") {
+        if (tile.type === TILE_TYPES.GRASS) {
+          tile.type = TILE_TYPES.FOREST;
+          tile.level = 1;
+          tile.pulse = 1;
+          state.score += 15;
+          sfx.playPlant();
+          spawnParticles(c + 0.5, r + 0.5, "#56C02B", 14);
+          addFloatingText(c + 0.5, r + 0.4, "+15 Forest Restored 🌲", "#86efac");
+          actionSuccess = true;
+        } else if (tile.type === TILE_TYPES.FOREST && tile.level < 3) {
+          tile.level++;
+          tile.pulse = 1;
+          state.score += 20;
+          sfx.playPlant();
+          spawnParticles(c + 0.5, r + 0.5, "#a3e635", 14);
+          addFloatingText(c + 0.5, r + 0.4, "+20 Old-Growth Canopy 🌳", "#bef264");
+          if (tile.level === 3 && Math.random() < 0.65) {
+            spawnWildlifeOnTile(tile, true);
+          }
+          actionSuccess = true;
+        } else if (tile.type === TILE_TYPES.DESERT) {
+          sfx.playError();
+          addFloatingText(c + 0.5, r + 0.4, "Soil too dry! Use Wetland 💧 first", "#38bdf8");
+        } else {
+          sfx.playError();
+          addFloatingText(c + 0.5, r + 0.4, "Clear threat or choose Meadow", "#fbbf24");
+        }
+      } else if (tool === "ranger") {
+        if (tile.type === TILE_TYPES.FIRE || tile.type === TILE_TYPES.LOGGERS || tile.type === TILE_TYPES.INVASIVE) {
+          const prevType = tile.type;
+          tile.type = TILE_TYPES.GRASS;
+          tile.threatProgress = 0;
+          tile.pulse = 1;
+          state.score += 25;
+          sfx.playRanger();
+          spawnParticles(c + 0.5, r + 0.5, "#fbbf24", 16);
+
+          const msg =
+            prevType === TILE_TYPES.FIRE
+              ? "Wildfire Extinguished! 🚒"
+              : prevType === TILE_TYPES.LOGGERS
+              ? "Illegal Loggers Halted! 🛡️"
+              : "Invasive Weeds Cleared! 🌿";
+          addFloatingText(c + 0.5, r + 0.4, `+25 ${msg}`, "#fde047");
+          actionSuccess = true;
+        } else {
+          sfx.playError();
+          addFloatingText(c + 0.5, r + 0.4, "No active threat on this tile", "#cbd5e1");
+        }
+      } else if (tool === "water") {
+        if (tile.type === TILE_TYPES.DESERT || tile.type === TILE_TYPES.GRASS || tile.type === TILE_TYPES.FIRE) {
+          tile.type = TILE_TYPES.WETLAND;
+          tile.threatProgress = 0;
+          tile.pulse = 1;
+          state.score += 25;
+          sfx.playWater();
+          spawnParticles(c + 0.5, r + 0.5, "#38bdf8", 16);
+          addFloatingText(c + 0.5, r + 0.4, "+25 Wetland Restored 💧", "#7dd3fc");
+
+          const neighbors = getNeighbors(r, c);
+          neighbors.forEach((n) => {
+            if (n.type === TILE_TYPES.DESERT) {
+              n.type = TILE_TYPES.GRASS;
+              n.pulse = 0.8;
+              spawnParticles(n.c + 0.5, n.r + 0.5, "#4ade80", 8);
+            }
+          });
+          actionSuccess = true;
+        } else {
+          sfx.playError();
+          addFloatingText(c + 0.5, r + 0.4, "Target desert, fire, or meadow", "#7dd3fc");
+        }
+      } else if (tool === "corridor") {
+        if (tile.type === TILE_TYPES.GRASS || tile.type === TILE_TYPES.FOREST) {
+          const neighbors = getNeighbors(r, c);
+          const hasAdjacentForest = neighbors.some(
+            (n) => n.type === TILE_TYPES.FOREST || n.type === TILE_TYPES.CORRIDOR || n.type === TILE_TYPES.WETLAND
+          );
+
+          if (!hasAdjacentForest) {
+            sfx.playError();
+            addFloatingText(c + 0.5, r + 0.4, "Must border a Forest or Wetland!", "#bef264");
+            return;
+          }
+
+          tile.type = TILE_TYPES.CORRIDOR;
+          tile.pulse = 1;
+          state.score += 35;
+          spawnWildlifeOnTile(tile, true);
+          spawnParticles(c + 0.5, r + 0.5, "#a3e635", 18);
+          actionSuccess = true;
+        } else {
+          sfx.playError();
+          addFloatingText(c + 0.5, r + 0.4, "Build on healthy meadow or forest", "#bef264");
+        }
+      }
+
+      if (actionSuccess) {
+        state.energy -= cost;
+        updateHUD();
+      }
+    }
+
+    function spawnThreat() {
+      const yearFactor = (state.year - SITE_CONFIG.game.startYear) * 0.15;
+      const candidates = state.grid.flat().filter((t) => t.type === TILE_TYPES.FOREST || t.type === TILE_TYPES.GRASS);
+      if (candidates.length === 0) return;
+
+      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      const neighbors = getNeighbors(target.r, target.c);
+      const nearWetland = neighbors.some((n) => n.type === TILE_TYPES.WETLAND);
+      const roll = Math.random();
+
+      if (target.type === TILE_TYPES.FOREST) {
+        if (!nearWetland && roll < 0.48) {
+          target.type = TILE_TYPES.FIRE;
+          target.threatProgress = 0;
+          sfx.playAlert();
+          addFloatingText(target.c + 0.5, target.r + 0.4, "🔥 Wildfire Outbreak!", "#fb923c");
+        } else {
+          target.type = TILE_TYPES.LOGGERS;
+          target.threatProgress = 0;
+          sfx.playAlert();
+          addFloatingText(target.c + 0.5, target.r + 0.4, "🪓 Illegal Logging!", "#f87171");
+        }
+      } else if (target.type === TILE_TYPES.GRASS) {
+        if (!nearWetland && roll < 0.55 + yearFactor * 0.1) {
+          target.type = TILE_TYPES.DESERT;
+          addFloatingText(target.c + 0.5, target.r + 0.4, "🏜️ Soil Erosion!", "#fdba74");
+        } else {
+          target.type = TILE_TYPES.INVASIVE;
+          addFloatingText(target.c + 0.5, target.r + 0.4, "🌿 Invasive Species!", "#c084fc");
+        }
+      }
+    }
+
+    function updateSimulation(dt) {
+      if (!state.running || state.paused || state.gameOver) return;
+
+      let healthyPoints = 0;
+      let degradedPoints = 0;
+      const totalTiles = GRID_ROWS * GRID_COLS;
+      let forestCount = 0;
+      let wetlandCount = 0;
+      let corridorCount = 0;
+
+      for (let r = 0; r < GRID_ROWS; r++) {
+        for (let c = 0; c < GRID_COLS; c++) {
+          const tile = state.grid[r][c];
+          tile.animOffset += dt * 2.5;
+          if (tile.pulse > 0) tile.pulse = Math.max(0, tile.pulse - dt * 2.2);
+
+          switch (tile.type) {
+            case TILE_TYPES.FOREST:
+              forestCount++;
+              healthyPoints += 1.0 + (tile.level - 1) * 0.25;
+              break;
+            case TILE_TYPES.WETLAND:
+              wetlandCount++;
+              healthyPoints += 1.1;
+              break;
+            case TILE_TYPES.CORRIDOR:
+              corridorCount++;
+              healthyPoints += 1.25;
+              break;
+            case TILE_TYPES.GRASS:
+              healthyPoints += 0.45;
+              break;
+            case TILE_TYPES.DESERT:
+              degradedPoints += 1.0;
+              break;
+            case TILE_TYPES.INVASIVE:
+              degradedPoints += 0.85;
+              break;
+            case TILE_TYPES.FIRE:
+            case TILE_TYPES.LOGGERS:
+              degradedPoints += 1.3;
+              tile.threatProgress += dt;
+
+              if (tile.threatProgress >= 6.5) {
+                const wasFire = tile.type === TILE_TYPES.FIRE;
+                tile.type = TILE_TYPES.DESERT;
+                tile.threatProgress = 0;
+                spawnParticles(c + 0.5, r + 0.5, "#78716c", 12);
+
+                if (wasFire) {
+                  const neighbors = getNeighbors(r, c);
+                  const flammable = neighbors.filter(
+                    (n) => n.type === TILE_TYPES.FOREST && !getNeighbors(n.r, n.c).some((wn) => wn.type === TILE_TYPES.WETLAND)
+                  );
+                  if (flammable.length > 0) {
+                    const spreadTarget = flammable[Math.floor(Math.random() * flammable.length)];
+                    spreadTarget.type = TILE_TYPES.FIRE;
+                    spreadTarget.threatProgress = 0;
+                  }
+                }
+              }
+              break;
+          }
+        }
+      }
+
+      state.maxEnergy = SITE_CONFIG.game.maxEnergy;
+      state.regenRate = Number((2.2 + forestCount * 0.35 + wetlandCount * 0.4 + corridorCount * 0.3).toFixed(1));
+      state.energy = Math.min(state.maxEnergy, state.energy + state.regenRate * dt);
+      state.score += (corridorCount * 0.8 + state.wildlife.length * 0.4) * dt;
+
+      const healthPct = Math.min(100, Math.max(0, Math.round((healthyPoints / totalTiles) * 100)));
+      const degradePct = Math.min(100, Math.max(0, Math.round((degradedPoints / totalTiles) * 100)));
+
+      const secPerYear = Math.max(4, SITE_CONFIG.game.secondsPerYear || 11);
+      state.yearProgress += dt / secPerYear;
+      if (state.yearProgress >= 1) {
+        state.yearProgress = 0;
+        state.year++;
+        if (state.year > SITE_CONFIG.game.targetYear) {
+          endGame(true, healthPct);
+          return;
+        } else {
+          sfx.playWildlife();
+          addFloatingText(GRID_COLS / 2, GRID_ROWS / 2, `📅 Year ${state.year} Reached!`, "#38bdf8");
+        }
+      }
+
+      if (healthPct >= 95 && degradePct === 0) {
+        endGame(true, healthPct);
+        return;
+      }
+
+      if (degradePct >= 85) {
+        endGame(false, healthPct);
+        return;
+      }
+
+      const spawnInterval = Math.max(2.6, 5.2 - (state.year - SITE_CONFIG.game.startYear) * 0.45);
+      state.threatTimer += dt;
+      if (state.threatTimer >= spawnInterval) {
+        state.threatTimer = 0;
+        spawnThreat();
+      }
+
+      state.wildlife.forEach((animal) => {
+        animal.hopPhase += dt * 6;
+        animal.moveTimer -= dt;
+        if (animal.moveTimer <= 0) {
+          animal.moveTimer = 2 + Math.random() * 3;
+          const safeTiles = state.grid.flat().filter(
+            (t) =>
+              t.type === TILE_TYPES.FOREST ||
+              t.type === TILE_TYPES.CORRIDOR ||
+              t.type === TILE_TYPES.WETLAND ||
+              t.type === TILE_TYPES.GRASS
+          );
+          if (safeTiles.length > 0) {
+            const dest = safeTiles[Math.floor(Math.random() * safeTiles.length)];
+            animal.targetC = dest.c + 0.25 + Math.random() * 0.5;
+            animal.targetR = dest.r + 0.25 + Math.random() * 0.5;
+          }
+        }
+        animal.c += (animal.targetC - animal.c) * dt * 1.1;
+        animal.r += (animal.targetR - animal.r) * dt * 1.1;
+      });
+
+      state.particles.forEach((p) => {
+        p.gridX += p.vx * dt;
+        p.gridY += p.vy * dt;
+        p.life -= dt;
+      });
+      state.particles = state.particles.filter((p) => p.life > 0);
+
+      state.floatingTexts.forEach((ft) => {
+        ft.gridY += ft.vy * dt;
+        ft.alpha -= dt * 0.75;
+      });
+      state.floatingTexts = state.floatingTexts.filter((ft) => ft.alpha > 0);
+
+      const facts = SITE_CONFIG.game.facts || [];
+      if (facts.length > 0) {
+        state.factTimer += dt;
+        if (state.factTimer >= 9) {
+          state.factTimer = 0;
+          state.factIndex = (state.factIndex + 1) % facts.length;
+          const banner = document.getElementById("fact-banner");
+          const currentFact = facts[state.factIndex];
+          const colonIdx = currentFact.indexOf(":");
+          banner.style.opacity = "0";
+          setTimeout(() => {
+            if (colonIdx > -1) {
+              banner.innerHTML = `🌍 <strong class="text-[#56C02B]">${currentFact.slice(0, colonIdx)}:</strong>${currentFact.slice(colonIdx + 1)}`;
+            } else {
+              banner.textContent = `🌍 ${currentFact}`;
+            }
+            banner.style.opacity = "1";
+          }, 300);
+        }
+      }
+
+      updateHUD(healthPct, degradePct);
+    }
+
+    function resizeCanvas() {
+      const wrapper = document.getElementById("canvas-wrapper");
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawRoundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawThreatTimerBar(x, y, w, h, progress, color) {
+      const barW = w * 0.72;
+      const barH = 4;
+      const bx = x + (w - barW) / 2;
+      const by = y + h - 8;
+      ctx.fillStyle = "rgba(0,0,0,0.6)";
+      ctx.fillRect(bx, by, barW, barH);
+      ctx.fillStyle = color;
+      ctx.fillRect(bx, by, barW * Math.min(1, progress), barH);
+    }
+
+    function render() {
+      const wrapper = document.getElementById("canvas-wrapper");
+      if (!wrapper) return;
+      const width = wrapper.clientWidth;
+      const height = wrapper.clientHeight;
+      if (width <= 0 || height <= 0) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, "#183325");
+      bgGrad.addColorStop(1, "#102419");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      const padX = width * 0.03;
+      const topOffset = Math.max(42, height * 0.12);
+      const padBottom = height * 0.03;
+      const boardW = width - padX * 2;
+      const boardH = height - topOffset - padBottom;
+      const cellW = boardW / GRID_COLS;
+      const cellH = boardH / GRID_ROWS;
+      const gap = Math.min(cellW, cellH) * 0.07;
+
+      for (let r = 0; r < GRID_ROWS; r++) {
+        for (let c = 0; c < GRID_COLS; c++) {
+          const tile = state.grid[r][c];
+          const x = padX + c * cellW + gap / 2;
+          const y = topOffset + r * cellH + gap / 2;
+          const w = cellW - gap;
+          const h = cellH - gap;
+          const radius = Math.min(w, h) * 0.18;
+
+          let fill = "#2e6138";
+          let border = "rgba(255,255,255,0.08)";
+
+          switch (tile.type) {
+            case TILE_TYPES.GRASS:
+              fill = "#377341";
+              break;
+            case TILE_TYPES.FOREST:
+              fill = tile.level === 3 ? "#1e522b" : "#276335";
+              border = "rgba(86, 192, 43, 0.35)";
+              break;
+            case TILE_TYPES.WETLAND:
+              fill = "#185978";
+              border = "rgba(56, 189, 248, 0.45)";
+              break;
+            case TILE_TYPES.CORRIDOR:
+              fill = "#386e2c";
+              border = "rgba(163, 230, 53, 0.55)";
+              break;
+            case TILE_TYPES.DESERT:
+              fill = "#8c6239";
+              border = "rgba(217, 119, 6, 0.35)";
+              break;
+            case TILE_TYPES.FIRE:
+              fill = "#7c2d12";
+              border = "#f97316";
+              break;
+            case TILE_TYPES.LOGGERS:
+              fill = "#5c2b29";
+              border = "#ef4444";
+              break;
+            case TILE_TYPES.INVASIVE:
+              fill = "#4a3559";
+              border = "#a855f7";
+              break;
+          }
+
+          ctx.save();
+          if (tile.pulse > 0) {
+            const scale = 1 + Math.sin(tile.pulse * Math.PI) * 0.08;
+            ctx.translate(x + w / 2, y + h / 2);
+            ctx.scale(scale, scale);
+            ctx.translate(-(x + w / 2), -(y + h / 2));
+          }
+
+          drawRoundedRect(x, y + 3, w, h, radius);
+          ctx.fillStyle = "rgba(0,0,0,0.32)";
+          ctx.fill();
+
+          drawRoundedRect(x, y, w, h, radius);
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = border;
+          ctx.stroke();
+
+          const cx = x + w / 2;
+          const cy = y + h / 2;
+          const iconSize = Math.min(w, h) * 0.52;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+
+          if (tile.type === TILE_TYPES.GRASS) {
+            ctx.fillStyle = "rgba(134, 239, 172, 0.28)";
+            ctx.font = `${iconSize * 0.55}px sans-serif`;
+            ctx.fillText("🌱", cx, cy + 2);
+          } else if (tile.type === TILE_TYPES.FOREST) {
+            const sway = Math.sin(tile.animOffset) * 2;
+            ctx.font = `${iconSize * (0.9 + tile.level * 0.1)}px sans-serif`;
+            const treeEmoji = tile.level === 3 ? "🌳" : "🌲";
+            ctx.fillText(treeEmoji, cx + sway, cy);
+            if (tile.level >= 2) {
+              ctx.font = `${iconSize * 0.58}px sans-serif`;
+              ctx.fillText("🌲", cx - w * 0.22, cy + h * 0.14);
+            }
+          } else if (tile.type === TILE_TYPES.WETLAND) {
+            const ripple = Math.sin(tile.animOffset * 1.4) * 3;
+            ctx.strokeStyle = "rgba(125, 211, 252, 0.45)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + 4, w * 0.28 + ripple, h * 0.16, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.font = `${iconSize * 0.85}px sans-serif`;
+            ctx.fillText("💧", cx, cy - 2);
+          } else if (tile.type === TILE_TYPES.CORRIDOR) {
+            ctx.strokeStyle = "rgba(190, 242, 100, 0.65)";
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + 6, y + 6, w - 12, h - 12);
+            ctx.setLineDash([]);
+
+            ctx.font = `${iconSize * 0.82}px sans-serif`;
+            ctx.fillText("🐾", cx, cy);
+          } else if (tile.type === TILE_TYPES.DESERT) {
+            ctx.font = `${iconSize * 0.78}px sans-serif`;
+            ctx.fillText("🏜️", cx, cy);
+          } else if (tile.type === TILE_TYPES.FIRE) {
+            const flicker = 1 + Math.sin(tile.animOffset * 4) * 0.12;
+            ctx.font = `${iconSize * 0.95 * flicker}px sans-serif`;
+            ctx.fillText("🔥", cx, cy - 2);
+            drawThreatTimerBar(x, y, w, h, tile.threatProgress / 6.5, "#f97316");
+          } else if (tile.type === TILE_TYPES.LOGGERS) {
+            ctx.font = `${iconSize * 0.88}px sans-serif`;
+            ctx.fillText("🪓", cx, cy - 2);
+            drawThreatTimerBar(x, y, w, h, tile.threatProgress / 6.5, "#ef4444");
+          } else if (tile.type === TILE_TYPES.INVASIVE) {
+            ctx.font = `${iconSize * 0.82}px sans-serif`;
+            ctx.fillText("🥀", cx, cy);
+          }
+
+          if (state.hoverTile && state.hoverTile.r === r && state.hoverTile.c === c && state.running) {
+            drawRoundedRect(x, y, w, h, radius);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+      }
+
+      state.wildlife.forEach((animal) => {
+        const wx = padX + animal.c * cellW;
+        const wy = topOffset + animal.r * cellH - Math.abs(Math.sin(animal.hopPhase)) * 4;
+        const size = Math.min(cellW, cellH) * 0.42;
+
+        ctx.font = `${size}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(animal.emoji, wx, wy);
+      });
+
+      state.particles.forEach((p) => {
+        const px = padX + p.gridX * cellW;
+        const py = topOffset + p.gridY * cellH;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+      });
+
+      state.floatingTexts.forEach((ft) => {
+        const fx = padX + ft.gridX * cellW;
+        const fy = topOffset + ft.gridY * cellH;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.alpha);
+        ctx.font = `bold ${Math.max(12, cellW * 0.16)}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#091710";
+        ctx.fillText(ft.text, fx + 1, fy + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, fx, fy);
+        ctx.restore();
+      });
+    }
+
+    function updateHUD(healthPct = null, degradePct = null) {
+      setTextById("stat-energy", String(Math.floor(state.energy)));
+      setTextById("stat-regen", `(+${state.regenRate}/s)`);
+      setTextById("stat-score", String(Math.floor(state.score)));
+      setTextById("stat-year", String(state.year));
+
+      if (healthPct !== null && degradePct !== null) {
+        setTextById("health-pct", `${healthPct}%`);
+        setTextById("degrade-pct", `${degradePct}%`);
+        const bar = document.getElementById("health-bar");
+        if (bar) bar.style.width = `${healthPct}%`;
+      }
+
+      document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
+        const cost = Number(card.dataset.cost);
+        if (state.energy < cost) {
+          card.classList.add("disabled");
+        } else {
+          card.classList.remove("disabled");
+        }
+      });
+    }
+
+    function selectTool(toolKey) {
+      state.selectedTool = toolKey;
+      document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
+        if (card.dataset.tool === toolKey) {
+          card.classList.add("active");
+        } else {
+          card.classList.remove("active");
+        }
+      });
+    }
+
+    function startGame() {
+      syncToolCostsToDom();
+      sfx.init();
+      state.running = true;
+      state.paused = false;
+      state.gameOver = false;
+      state.energy = SITE_CONFIG.game.initialEnergy;
+      state.maxEnergy = SITE_CONFIG.game.maxEnergy;
+      state.score = 0;
+      state.year = SITE_CONFIG.game.startYear;
+      state.yearProgress = 0;
+      state.threatTimer = 1.5;
+      state.wildlifeSavedCount = 0;
+      state.particles = [];
+      state.floatingTexts = [];
+
+      initGrid();
+      selectTool("plant");
+      updateHUD(52, 24);
+      resizeCanvas();
+
+      document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-end").classList.add("hidden");
+      sfx.playPlant();
+    }
+
+    function endGame(victory, healthPct) {
+      state.running = false;
+      state.gameOver = true;
+
+      const endScreen = document.getElementById("screen-end");
+      const endIcon = document.getElementById("end-icon");
+      const endTitle = document.getElementById("end-title");
+      const endSubtitle = document.getElementById("end-subtitle");
+
+      if (victory) {
+        endIcon.textContent = "🌍🏆";
+        endTitle.textContent = "SDG 15 Target Achieved!";
+        endTitle.className = "text-xl sm:text-3xl font-extrabold text-[#56C02B] mb-2";
+        endSubtitle.textContent =
+          "Outstanding stewardship! You restored native forests, protected endangered wildlife, and secured a thriving terrestrial ecosystem for 2030.";
+        sfx.playWildlife();
+      } else {
+        endIcon.textContent = "🏜️⚠️";
+        endTitle.textContent = "Ecosystem Collapse";
+        endTitle.className = "text-xl sm:text-3xl font-extrabold text-orange-400 mb-2";
+        endSubtitle.textContent =
+          "Unchecked wildfires, logging, and desertification degraded the land. Try deploying Eco-Rangers and Wetlands earlier!";
+        sfx.playAlert();
+      }
+
+      setTextById("end-score", String(Math.floor(state.score)));
+      setTextById("end-health", `${healthPct}%`);
+      setTextById("end-wildlife", String(state.wildlifeSavedCount));
+
+      endScreen.classList.remove("hidden");
+    }
+
+    function getGridCoordsFromEvent(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      const padX = rect.width * 0.03;
+      const topOffset = Math.max(42, rect.height * 0.12);
+      const padBottom = rect.height * 0.03;
+      const boardW = rect.width - padX * 2;
+      const boardH = rect.height - topOffset - padBottom;
+
+      const col = Math.floor((x - padX) / (boardW / GRID_COLS));
+      const row = Math.floor((y - topOffset) / (boardH / GRID_ROWS));
+
+      if (row >= 0 && row < GRID_ROWS && col >= 0 && col < GRID_COLS) {
+        return { r: row, c: col };
+      }
+      return null;
+    }
+
+    canvas.addEventListener("mousemove", (e) => {
+      state.hoverTile = getGridCoordsFromEvent(e);
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      state.hoverTile = null;
+    });
+
+    canvas.addEventListener("click", (e) => {
+      const coords = getGridCoordsFromEvent(e);
+      if (coords) handleTileClick(coords.r, coords.c);
+    });
+
+    canvas.addEventListener(
+      "touchstart",
+      (e) => {
+        const coords = getGridCoordsFromEvent(e);
+        if (coords) {
+          state.hoverTile = coords;
+          handleTileClick(coords.r, coords.c);
+        }
+      },
+      { passive: true }
+    );
+
+    document.querySelectorAll("#toolbar .tool-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        selectTool(card.dataset.tool);
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "1") selectTool("plant");
+      if (e.key === "2") selectTool("ranger");
+      if (e.key === "3") selectTool("water");
+      if (e.key === "4") selectTool("corridor");
+    });
+
+    document.getElementById("btn-start-game").addEventListener("click", startGame);
+    document.getElementById("btn-restart").addEventListener("click", startGame);
+    document.getElementById("game-reset-btn").addEventListener("click", startGame);
+
+    const guideModal = document.getElementById("screen-guide");
+    document.getElementById("btn-guide").addEventListener("click", () => {
+      state.paused = true;
+      guideModal.classList.remove("hidden");
+    });
+    document.getElementById("btn-open-guide-start").addEventListener("click", () => {
+      guideModal.classList.remove("hidden");
+    });
+    const closeGuide = () => {
+      guideModal.classList.add("hidden");
+      state.paused = false;
+    };
+    document.getElementById("btn-close-guide").addEventListener("click", closeGuide);
+    document.getElementById("btn-close-guide-bottom").addEventListener("click", closeGuide);
+
+    document.getElementById("btn-mute").addEventListener("click", (e) => {
+      sfx.muted = !sfx.muted;
+      e.currentTarget.textContent = sfx.muted ? "🔇" : "🔊";
+    });
+
+    function gameLoop(timestamp) {
+      if (!state.lastTime) state.lastTime = timestamp;
+      const dt = Math.min(0.1, (timestamp - state.lastTime) / 1000);
+      state.lastTime = timestamp;
+
+      updateSimulation(dt);
+      render();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStaticContent();
+      setupLizardInteractivity();
+      syncToolCostsToDom();
+      initGrid();
+      updateHUD(52, 24);
+      resizeCanvas();
+      requestAnimationFrame(gameLoop);
+    });
+  </script>
+</body>
+</html>
